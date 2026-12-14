@@ -64,14 +64,14 @@ state_names <- c(
 cat_meta <- tibble::tribble(
   ~category,             ~label,                              ~blurb,
   "legal_aid",           "Free legal help",                   "Free civil legal aid for people under an income limit. Call first, and call the day you get papers.",
-  "eviction_defense",    "Eviction defense programs",         "Programs built specifically for eviction cases, including right-to-counsel where it exists.",
+  "eviction_defense",    "Eviction defense programs",         "Programs for eviction cases, including right to counsel where it exists.",
   "court_selfhelp",      "Court self-help",                   "Official court instructions and forms for answering an eviction case yourself.",
   "tenant_rights",       "Know your rights",                  "What the law in your state requires of a landlord, and what your deadlines are.",
   "hotline",             "Helplines",                         "Phone lines that route you to local help.",
   "bar_referral",        "Lawyer referral",                   "Bar association referral services, for when you do not qualify for free aid.",
-  "rent_assistance",     "Rent and utility help",             "Money to cover back rent or utilities. Programs open and close, so check the date.",
+  "rent_assistance",     "Rent and utility help",             "Money to cover back rent or utilities. Programs open and close. Each program below shows the date we last checked it.",
   "housing_counseling",  "HUD housing counselors",            "HUD-approved rental counseling. These are offices located in the county; call to confirm they serve your address.",
-  "tenant_union",        "Tenant unions",                     "Organized tenant groups offering peer support and advocacy."
+  "tenant_union",        "Tenant unions",                     "Groups of tenants who organize and advocate together."
 )
 
 # ===============================================
@@ -167,7 +167,9 @@ json <- toJSON(payload, auto_unbox = TRUE, null = "null")
 verified_on <- prov %>% pull(last_verified) %>% na.omit() %>% max()
 n_prov      <- nrow(prov)
 n_county    <- nrow(counties)
-n_phone     <- sum(prov$phone != "" & !is.na(prov$phone))
+# A toll-free line counts as a phone number; the count line prints this.
+n_phone     <- sum((!is.na(prov$phone) & prov$phone != "") |
+                   (!is.na(prov$phone_toll_free) & prov$phone_toll_free != ""))
 
 # ===============================================
 # Page chrome
@@ -175,6 +177,15 @@ n_phone     <- sum(prov$phone != "" & !is.na(prov$phone))
 # Header and footer are copies of the site's, kept in code/partials/. Nothing
 # links them to the rest of the site automatically: if the nav changes there,
 # change it here too.
+#
+# The partials carry the 2026 chrome (.head, .foot), whose rules live in
+# assets/css/ern-2026.css. That stylesheet also restyles h1, h2, section,
+# .kicker and .btn for the 2026 pages, which would fight main.css and v5b.css
+# on this page, so it is not linked. The header and footer rules are copied
+# into chrome_css below instead, with .btn scoped to the header so Bootstrap's
+# .btn elsewhere on the page is untouched. If ern-2026.css changes its header
+# or footer, change chrome_css too. help_scripts.html was recreated on
+# 2026-11-05 from the scripts block of the served page, verbatim.
 
 hdr <- paste(readLines(file.path(path.expand(part_dir), "help_header.html"),  warn = FALSE), collapse = "\n")
 ftr <- paste(readLines(file.path(path.expand(part_dir), "help_footer.html"),  warn = FALSE), collapse = "\n")
@@ -250,6 +261,51 @@ css <- '
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto !important}}
 '
 
+chrome_css <- '
+/* 2026 header and footer, copied from assets/css/ern-2026.css (2026-11-05) */
+.skip{position:absolute;left:-9999px;top:0;background:#19222C;color:#fff;padding:12px 18px;
+      z-index:100;font-size:13px;font-weight:600;text-decoration:none}
+.skip:focus{left:8px;top:8px;color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding-left:40px;padding-right:40px}
+.head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+      backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid rgba(25,34,44,.10)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:32px;
+         min-height:84px;padding-top:16px;padding-bottom:16px}
+.head-in>a{display:flex;align-items:center;text-decoration:none}
+.head-in img{height:44px;width:auto;display:block}
+.head .nav{display:flex;flex-wrap:nowrap;align-items:center;gap:26px;padding:0;margin:0}
+.head .nav a{font-size:13px;font-weight:500;color:#19222C;text-decoration:none;white-space:nowrap}
+.head .nav a:hover{color:#F9322B;text-decoration:underline}
+.head .nav a[aria-current="page"]{color:#F9322B;font-weight:600}
+.head .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:12px;
+     letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:10px 18px;
+     line-height:1.5;border-radius:4px;border:1px solid #F9322B;background:#F9322B;color:#fff;
+     transition:background 180ms ease,border-color 180ms ease,color 180ms ease}
+.head .nav a.btn:hover,.head .btn:hover{background:#CC2118;border-color:#CC2118;color:#fff;text-decoration:none}
+.foot{background:#19222C;border-top:1px solid rgba(255,255,255,.15);font-family:"Inter",-apple-system,system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.foot-in{display:flex;flex-wrap:wrap;gap:44px;justify-content:space-between;padding-top:44px;padding-bottom:44px}
+.foot-brand{display:flex;flex-direction:column;gap:14px;max-width:38ch}
+.foot-brand img{height:72px;width:auto;align-self:flex-start}
+.foot-brand .foot-berkeley{display:inline-flex;align-self:flex-start}
+.foot-brand .foot-berkeley img{height:26px;width:auto}
+.foot-brand p{font-size:13px;line-height:1.6;color:#8BA3BE;margin:0}
+.foot-col{display:flex;flex-direction:column;gap:10px}
+.foot-col span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8BA3BE}
+.foot-col a{font-size:13.5px;color:#fff;text-decoration:none}
+.foot-col a:hover{color:#ff706a;text-decoration:underline}
+.foot-bar{border-top:1px solid rgba(255,255,255,.15)}
+.foot-bar div{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
+              padding-top:18px;padding-bottom:18px;font-size:12px;color:#8BA3BE}
+.foot-bar a{color:#8BA3BE;text-decoration:underline;text-underline-offset:2px}
+.foot-bar a:hover{color:#ff706a}
+@media(max-width:1000px){
+  .head-in{flex-wrap:wrap;min-height:0;padding-top:12px;padding-bottom:12px}
+  .head .nav{width:100%;flex-wrap:wrap;gap:14px 18px;padding-top:4px}
+  .head .nav a{font-size:12.5px}
+}
+@media(max-width:900px){.wrap{padding-left:20px;padding-right:20px}}
+'
+
 js <- '
 (function(){
   var D = window.__HELP__;
@@ -303,8 +359,9 @@ js <- '
 
   function render(idxs, heading){
     if(!idxs.length){
-      out.innerHTML = "<div class=\\"h-empty\\">No providers are listed for this county yet. " +
-        "Dial <b>2-1-1</b> for a local referral, and tell us what is missing so we can add it.</div>";
+      out.innerHTML = "<div class=\\"h-empty\\">No programs are listed for this county yet. " +
+        "Dial <b>2-1-1</b> for a local referral, and tell us at " +
+        "<a href=\\"mailto:evictions@berkeley.edu?Subject=Eviction%20help%20directory\\">evictions@berkeley.edu</a> what is missing so we can add it.</div>";
       return;
     }
     var groups = {};
@@ -373,8 +430,8 @@ body <- glue('
     <section class="v5b-section" aria-labelledby="r-hero-title">
       <div class="v5b-page" style="padding-top: 60px;">
         <p class="kicker">Resources</p>
-        <h1 id="r-hero-title" class="section-title" style="font-size: clamp(2.4rem, 5vw, 3.6rem); max-width: 30ch;">Eviction help, <em>by county</em>.</h1>
-        <p class="lead-paragraph">Legal aid is organised by county, so the county where your case was filed decides who can take your call. Pick your state and county to see the programs that serve you.</p>
+        <h1 id="r-hero-title" class="section-title" style="font-size: clamp(2.4rem, 5vw, 3.6rem); max-width: 30ch; text-align: left;">Eviction help, <em>by county</em>.</h1>
+        <p class="lead-paragraph">Legal aid is organized by county, so the county where your case was filed decides who can take your call. Pick your state and county to see the programs that serve you.</p>
       </div>
     </section>
 
@@ -383,20 +440,20 @@ body <- glue('
 
         <aside class="r-alert" aria-labelledby="r-alert-title">
           <h2 id="r-alert-title"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Need help right now?</h2>
-          <p>Dial <strong>2-1-1</strong> from any phone to reach a trained specialist who can connect you to rent assistance, shelter, and tenant-legal referrals in your area, in any state, at any hour.</p>
+          <p>Dial <strong>2-1-1</strong> to reach a specialist who can connect you to rent assistance, shelter, and legal referrals in your area. Hours vary by state, and some phones cannot dial 2-1-1, so check the Helplines listed for your state for hours and a direct number.</p>
           <div class="r-btns">
             <a class="btn-primary-red" href="tel:211" aria-label="Call 2-1-1">
               <i class="bi bi-telephone" aria-hidden="true"></i> Call 2-1-1
             </a>
           </div>
-          <p class="r-note"><strong>Got court papers?</strong> Contact a legal aid program the same day. Response deadlines are often 5 to 10 days, and missing one can cost you the case by default.</p>
+          <p class="r-note"><strong>If you have court papers,</strong> contact a legal aid program the same day. Response deadlines are often 5 to 10 days, and missing one can cost you the case by default.</p>
         </aside>
 
         <div class="h-first">
           <h2>Do these three things first</h2>
           <ol class="h-steps">
             <li><b>Find your deadline</b>Read the papers for the date you must respond or appear. That date governs everything else. It is usually days, not weeks.</li>
-            <li><b>Call legal aid today</b>Do not wait to see how it goes. Free programs run out of capacity, and representation changes outcomes more than any other single factor.</li>
+            <li><b>Call legal aid today</b>Do not wait to see how it goes. Free programs fill up, and tenants with a lawyer are more likely to keep their homes.</li>
             <li><b>Do not skip court</b>Not showing up usually means an automatic loss. Go even if you have no lawyer and no money, and say so to the judge.</li>
           </ol>
         </div>
@@ -421,9 +478,9 @@ body <- glue('
 
         <div class="h-notes">
           <h2>About this list</h2>
-          <p><b>What is here.</b> {n_prov} programs across {n_county} counties, every one of them carrying a phone number. Legal aid service areas come from the Legal Services Corporation, whose grantees cover every county in the United States. Rental counselors come from HUD\'s approved-agency list. Where a state program is listed, it was open when checked.</p>
-          <p><b>Every link was fetched, not assumed.</b> Each entry was loaded and its destination checked against the organisation\'s name, most recently on {verified_on}. This matters more than it sounds: the version of this page that came before returned a valid response for every single link while sending people in San Diego to the Los Angeles County Sheriff, people in Mississippi to a Colorado property-rights firm, and Californians to Connecticut\'s housing agency. Checking that a link works does not check that it is right.</p>
-          <p><b>What we could still have wrong.</b> An organisation that merges or renames while keeping its website online will not show up in any automated check. We found one that way only because its domain went dark. Counties come from the 2023 Census geography, so Connecticut appears as its nine planning regions rather than its former counties. HUD counselors are listed under the county their office sits in, which is not a promise about who they serve, so call ahead.</p>
+          <p><b>What is here.</b> {n_prov} programs across {n_county} counties. {n_phone} of them list a phone number, and the rest list a website. Legal aid service areas come from the Legal Services Corporation, whose grantees cover every county in the United States. HUD housing counselors come from HUD\'s approved-agency list.</p>
+          <p><b>How we checked.</b> We opened every link and matched the page it reached against the organization\'s name, most recently on {verified_on}. A link that loads can still be wrong. The earlier version of this page sent people in San Diego to the Los Angeles County Sheriff.</p>
+          <p><b>What we could still have wrong.</b> An organization that merges or renames while keeping its website online will not show up in any automated check. Counties come from the 2023 Census geography, so Connecticut appears as its nine planning regions rather than its former counties. HUD housing counselors are listed under the county their office sits in, which is not a promise about who they serve, so call ahead.</p>
           <p><b>This is not legal advice</b>, and listing is not endorsement. If something here is wrong or missing, tell us at <a href="mailto:evictions@berkeley.edu?Subject=Eviction%20help%20directory">evictions@berkeley.edu</a> and we will check it.</p>
         </div>
 
@@ -433,13 +490,13 @@ body <- glue('
 ', .open = "{", .close = "}")
 
 html <- glue('<!DOCTYPE html>
-<html lang="en" data-header-style="plate">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Eviction Help &mdash; Eviction Research Network</title>
-  <meta name="description" content="Find free legal aid, rent assistance, and tenant help for eviction, by state and county. Every listing verified and carrying a phone number. From the Eviction Research Network at UC Berkeley.">
+  <meta name="description" content="Find free legal aid, rent assistance, and tenant help for eviction, by state and county, with every link checked. From the Eviction Research Network at UC Berkeley.">
   <meta name="keywords" content="eviction help, tenant resources, legal aid, rental assistance, housing counseling, eviction defense">
   <meta name="author" content="Eviction Research Network, UC Berkeley">
 
@@ -470,7 +527,7 @@ html <- glue('<!DOCTYPE html>
     <link href="assets/css/main.css" rel="stylesheet">
     <link href="assets/css/v5b.css" rel="stylesheet">
   </noscript>
-  <style>{css}</style>
+  <style>{css}{chrome_css}</style>
 </head>
 
 <body>

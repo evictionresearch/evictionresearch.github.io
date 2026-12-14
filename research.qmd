@@ -103,25 +103,25 @@ ours:
         Keeping People in Their Homes: the impact of emergency rental
         assistance on evictions
       body: >-
-        A neighborhood-level evaluation of whether $46.6 billion in emergency
-        rental assistance reduced eviction filings, across 700+ counties and
-        12,000+ census tracts in 22 states.
+        This neighborhood-level study tests whether $46.6 billion in emergency
+        rental assistance reduced eviction filings. It covers 700+ counties
+        and 12,000+ census tracts in 22 states.
       href: "https://evictionresearch.net/hud-era/"
     - kicker: "State profile · 2026"
       title: "Washington eviction filings, 2016–2026"
       body: >-
-        Over the past 36 months, 1 in 45 renter households faced an eviction
-        filing, roughly 49% above the pre-pandemic normal. Seven of 39 counties
-        exceed the state rate.
+        Over the past 38 months, 1 in 44 renter households faced an eviction
+        filing. That is roughly 52% above the pre-pandemic normal. Nine of 39
+        counties exceed the state rate.
       href: "https://evictionresearch.net/washington/"
     - kicker: "Cityscape (HUD) · 2024"
       title: >-
         Toward a national eviction data collection strategy using natural
         language processing
       body: >-
-        How ERN mined 111,740 Washington court records buried in scanned PDFs
-        and handwritten paper to expose the racial and gender disparities
-        structured data could not see.
+        ERN read 111,740 Washington eviction court records from scanned PDF
+        and TIFF images. It then estimated the racial and gender disparities
+        in filings that county-level counts do not show.
       href: "cityscape-2024.html"
   button:
     label: "Every state&#39;s data →"
@@ -157,7 +157,7 @@ contribute:
   eyebrow: "Add to the record"
   heading: "Know eviction work that is missing here?"
   body: >-
-    The library is hand-maintained and it is incomplete by definition. If you
+    The library is maintained by hand and is incomplete. If you
     have published research, run a court data project, or maintain a tracker we
     have not indexed, send it over and we will add it. If you need a policy
     briefing for a hearing or a bill, we write those too.
@@ -189,6 +189,9 @@ site_footer:
           newtab: true
         - label: "U.S. Eviction Data Directory"
           href: "eviction-data-atlas.html"
+          newtab: true
+        - label: "The State of Eviction Data"
+          href: "state-of-eviction-data/"
           newtab: true
     - heading: "Research"
       links:

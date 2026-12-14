@@ -7,14 +7,20 @@ ERN is the academic arm of the [CiDR Lab](https://cidrlab.org/), housed in UC Be
 
 ## Building the pages
 
-The home, research, about, policy, and Cityscape paper pages are Quarto
-documents. Edit the copy in the `.qmd` and rebuild:
+The home, research, about, policy, Cityscape paper, Understanding Eviction,
+Methodology, and News pages are Quarto documents. Edit the copy in the `.qmd`
+and rebuild:
 
-    quarto render index.qmd            # writes index.html
-    quarto render research.qmd         # writes research.html
-    quarto render about.qmd            # writes about.html
-    quarto render policy.qmd           # writes policy.html
-    quarto render cityscape-2024.qmd   # writes cityscape-2024.html
+    quarto render index.qmd                   # writes index.html
+    quarto render research.qmd                # writes research.html
+    quarto render about.qmd                   # writes about.html
+    quarto render policy.qmd                  # writes policy.html
+    quarto render cityscape-2024.qmd          # writes cityscape-2024.html
+    quarto render understanding-eviction.qmd  # writes understanding-eviction.html
+    quarto render methodology.qmd             # writes methodology.html
+    quarto render news.qmd                    # writes news.html
+
+The glossary is built from `docs/glossary.md` by `Rscript code/render_glossary.R`.
 
 Each render overwrites its `.html` in place, so review `git diff <file>` before
 committing. Every heading, blurb, card, link and footer entry is a labelled
@@ -56,6 +62,7 @@ evictionresearch.net/eviction-data-atlas.html. The page used to live at
 /all_states/; that path now holds a redirect stub.
 
 ```sh
+Rscript ~/git/evictionresearch/library/code/state_profile_readiness/d4_state_data_watch.r  # LSC figures, link check
 Rscript code/o2_data_directory.r    # -> eviction-data-atlas.html
 python3 code/build_home_map_data.py # always re-run this after
 ```
@@ -66,9 +73,16 @@ markup it could not see. The parser had already gone stale against a redesign
 before anyone noticed. Both now live here so a markup change and its parser fix
 land in the same commit.
 
-Inputs are `library/data/state_profile_readiness/d2_public_source_inventory.csv`
-(the atlas's 200 verified collectors; the active and free ones get listed) and
-the rosters at the top of the script.
+Inputs are the rosters at the top of the script and four files. Three are in
+`library/data/state_profile_readiness/`: `d2_public_source_inventory.csv` (the
+atlas's 200 verified collectors; the active and free ones get listed),
+`d2_inventory_updates.csv` and `d2_inventory_additions.csv` (every change a
+later review confirmed, one row each, with the date checked and the page that
+shows it), and `edrn_partners.csv`. The fourth is the newest LSC snapshot in
+`~/data/evictionresearch/library/state_data_watch/`. The July inventory is a
+dated record and is never hand-edited; to change what the page says about a
+source, add a row to the updates file. The monthly routine is in
+`library/docs/state_data_watch.md`.
 
 **Rosters.** The census deciding each state's primary target is
 `library/docs/state_profile_expansion.md` ("Who each state should link to").
@@ -77,15 +91,23 @@ sync. Both carry the same `ern_url` / `lsc_slug` / `partner_url` vectors. When a
 ERN profile ships for a planned state, move it to `ern_url` in both and rebuild.
 
 **LSC coverage.** `lsc_cov` carries LSC's own `counties_tracked`,
-`counties_total` and latest month, read from
-`civilcourtdata.lsc.gov/page-data/data/eviction/<slug>/page-data.json`. Re-read
-that JSON on rebuild; the figures move. Two traps. A state page returning HTTP
+`counties_total` and latest month. The state data watch reads them from
+`civilcourtdata.lsc.gov/page-data/data/eviction/<slug>/page-data.json` and saves
+a dated snapshot, and this script reads the newest snapshot and stops if it is
+more than 45 days old. The snapshot's date is the "Reviewed" month on the page.
+Two traps. A state page returning HTTP
 200 proves nothing, since about a dozen render an empty shell while the bulk
 download still carries their data, so test for a filings figure rather than a
 status code. And coverage is wildly uneven, so nothing is listed without its
 county fraction. Kansas and Mississippi hold one county each and are kept out of
 the state lists on purpose, because one county would contradict their "no public
 data" badge; they are named in the notes instead.
+
+**New America partners.** Each state's Eviction Data Response Network partners
+print under its Start-here line, from `edrn_partners.csv`, and the home map
+carries the newest cohort's partner in its readout. The script stops unless
+the file holds eleven 2026–2028 states and nine 2024–2025 partners, so a new
+cohort means editing both the file and that check.
 
 **Link rot on a schedule.** The Hawai'i target is a year-stamped annual report
 PDF and Maine's is the judiciary's monthly FED report PDF. Re-check both on every

@@ -1,0 +1,575 @@
+---
+# ============================================================================
+# ERN news and press page. Edit the copy here, then rebuild:
+#
+#     quarto render news.qmd
+#
+# That overwrites news.html in place. Review `git diff news.html` before
+# committing.
+#
+# The page chrome lives in _extensions/ern/news/template.html and the
+# page-only styles in assets/css/news-2026.css. The header and footer are
+# the home page's (index.qmd), with its in-page anchors pointed back at
+# index.html.
+#
+# ADDING A POST. Copy one entry under `posts:` and put it where it belongs in
+# date order (newest first; the page shows posts in the order listed).
+#   kind     reports, articles, or news (sets which filter tab shows it)
+#   label    the word shown on the card: Report, Article, or News
+#   date     the year shown on the card; month is a note for ordering only
+#            and is not shown
+#   img      the card image, under images/research&news/
+#   alt      alt text; leave it out when the image is decorative
+#   fit      leave it out to fill the frame (photos, maps); give a padding
+#            such as "18px" to show the whole image inside a white frame
+#            (charts, covers, logos)
+#   by       authors or outlet
+#   body     one or two sentences
+#   href     where the card goes; more is the link text
+#   newtab   true for anything off this site
+#   nostretch  true when only the link, not the whole card, should be
+#            clickable (no post uses it; the video player already sits
+#            above the card link, so it stays usable)
+#   video    a Vimeo player URL in place of img (video_title names it)
+#   extra_href / extra_label  a second link under the first
+#
+# Values are parsed as Markdown with smart quotes off. Do not
+# backslash-escape inside a folded block scalar (>-); YAML keeps the
+# backslash and it lands on the page.
+#
+# Converted from hand-written legacy HTML (Bootstrap, Isotope, main.css,
+# v5b.css) to the 2026 design system on 2026-11-11. The card text was carried
+# over verbatim from the reviewed copy of 2026-11-05.
+# ============================================================================
+
+title: "News &amp; Press - Eviction Research Network"
+
+meta:
+  canonical: "https://evictionresearch.net/news.html"
+  description: >-
+    Recent research, publications, and press from the Eviction Research
+    Network, a UC Berkeley team studying eviction, displacement, and housing
+    precarity.
+  short_description: >-
+    Recent research, publications, and press from the Eviction Research
+    Network at UC Berkeley.
+  og_title: "News &amp; Press - Eviction Research Network"
+  keywords: >-
+    eviction research, housing precarity, displacement, UC Berkeley, HUD ERA,
+    research news
+
+logos:
+  logo: "images/ern_logo/1Av2/EvictionStudy_logo_v09_1A_LOGO_BANNER.png"
+  logo_stacked_reversed: "images/ern_logo/1A/EvictionStudy_logo_v09_1A_LOGO_STACK_REV.png"
+  # UC Berkeley Sociology lockup for the dark footer (white on a transparent
+  # ground, no blue tile, per the 2026-10-13 decision). Approved by Brand
+  # Protection, Project #1008, 2026-09-02.
+  berkeley_lockup_reversed: "images/logos/berkeley/uc-berkeley-sociology_h_white_transparent.png"
+
+# The home page's nav, item for item. Its in-page anchors (#atlas, #research,
+# #partner) point back at index.html here.
+nav:
+  - label: "Maps &amp; Profiles"
+    href: "index.html#atlas"
+  - label: "HPRM"
+    href: "https://evictionresearch.net/hprm/"
+    newtab: true
+  - label: "Research"
+    href: "index.html#research"
+  - label: "What works"
+    href: "policy.html"
+    newtab: true
+  - label: "About"
+    href: "about.html"
+    newtab: true
+  - label: "Contact"
+    href: "index.html#partner"
+    button: true
+
+crumbs:
+  home: "Home"
+  here: "News and press"
+
+hero:
+  h1_lead: "News"
+  h1_em: "and press"
+  # Kept for screen readers so the cards' h3 headings sit under an h2.
+  h2_hidden: "Publications and news"
+
+filter_tabs:
+  label: "Filter posts by type"
+  tabs:
+    - label: "All"
+      kind: ""
+      on: true
+    - label: "Reports"
+      kind: "reports"
+    - label: "Articles"
+      kind: "articles"
+    - label: "News"
+      kind: "news"
+
+posts:
+  # Shares its image with the Cityscape card (2024_TaNEDCSUNLP.png): the NLP
+  # pipeline it shows is the method being scaled for Washington, and the alt
+  # text says so. Swap it if a dedicated EDRN or Housing Futures Center
+  # graphic becomes available. (Carried over from the legacy page's notes.)
+  - title: "Washington Joins the Eviction Data Response Network"
+    kind: news
+    label: "News"
+    date: "2026"
+    img: "images/research&news/2024_TaNEDCSUNLP.png"
+    alt: "ERN&#39;s NLP data-collection pipeline underpinning the Washington statewide eviction-data effort"
+    fit: "18px"
+    by: "Eviction Research Network, UW Housing Futures Center"
+    body: "New America selected Washington for its Eviction Data Response Network (EDRN) 2026–2028 cohort. The University of Washington&#39;s Housing Futures Center and ERN will extend the address-level data collection behind ERN&#39;s <em>Cityscape</em> study across Washington&#39;s 39 county courts, with a goal of covering at least 80% of the state&#39;s renters."
+    href: "https://www.newamerica.org/insights/state-partners-join-eviction-data-response-network/"
+    more: "Read More"
+    newtab: true
+    aria: "Read New America&#39;s announcement of the EDRN 2026 state partners"
+  - title: "State Eviction Timeframes: How Fast Each State&#39;s Eviction Clock Runs"
+    kind: reports
+    label: "Report"
+    date: "2026"
+    img: "images/research&news/2026_SET.png"
+    alt: "Chart: the fastest lawful eviction runs 5 to 56 days depending on the state"
+    fit: "18px"
+    by: "Eviction Research Network"
+    body: "Statutory eviction clocks for all 50 states and D.C., rebuilt element-by-element from each state&#39;s current statutes and court rules and verified against primary law. The fastest lawful nonpayment eviction runs 5 to 56 days depending on the state, and 34 jurisdictions set no ceiling at all. Sortable by stage, with per-element citations, effective dates, and a downloadable dataset."
+    href: "state-eviction-timeframes/"
+    more: "Explore the report"
+  - title: "Keeping People in Their Homes: The Impact of Emergency Rental Assistance on Evictions"
+    kind: reports
+    label: "Report"
+    date: "2026"
+    img: "images/research&news/2026_KPiTH.png"
+    alt: "Report"
+    fit: "18px"
+    by: "Kasey Zapatka, Timothy Thomas, Pia Deshpande, HC Moore, et al."
+    body: "Measures how federal Emergency Rental Assistance affected evictions during COVID-19. Funded by the U.S. Department of Housing and Urban Development (HUD)."
+    href: "https://evictionresearch.net/hud-era/"
+    more: "Read More"
+    newtab: true
+  - title: "Bay Area Housing Precarity Risk Model"
+    kind: reports
+    label: "Report"
+    date: "2025"
+    img: "images/research&news/2025_BAHPRM.png"
+    by: "Timothy Thomas, Aaron Culich, Samantha Dolgoff, David Driskell"
+    body: "Interactive mapping tool visualizing neighborhoods at highest risk of eviction and economic displacement in the Bay Area."
+    href: "https://evictionresearch.net/hprm/bay/"
+    more: "Read More"
+    newtab: true
+  - title: "What Lies Behind the Answers: Applying Machine Learning to Understand Tenants&#39; Reaction to Eviction"
+    kind: articles
+    label: "Article"
+    date: "2025"
+    img: "images/research&news/2025_WLBtA.png"
+    fit: "18px"
+    by: "Cheng Ren, Timothy Thomas, Xin Chen, Leyi Zhou"
+    body: "Uses Large Language Models to extract and understand the reasons for eviction based on tenant testimonies."
+    href: "https://ideas.repec.org/p/osf/osfxxx/uscxh_v1.html"
+    more: "Read More"
+    newtab: true
+  - title: "Domains of Housing Instability and Intimate Partner Violence Risk Among U.S. Tenants"
+    kind: articles
+    label: "Article"
+    date: "2025"
+    month: "Jul 2025"
+    img: "images/research&news/2025_DoHIaIPVRAUST.png"
+    fit: "8px"
+    by: "Anairany Zapata, Leila G. Wood, Annalynn M. Galvin, Timothy A. Thomas, et al."
+    body: "Finds housing instability may be a key risk factor rather than consequence of abuse."
+    href: "https://www.mdpi.com/1660-4601/22/8/1212"
+    more: "Read More"
+    newtab: true
+  - title: "The Housing Precarity Risk Model: Forecasting Eviction Risk Post-Pandemic"
+    kind: reports
+    label: "Report"
+    date: "2025"
+    img: "images/research&news/urbandisplaceproject_image.png"
+    by: "Timothy A. Thomas, Alex Ramiller, Daniel Campbell, Brooks Jessup, et al."
+    body: "Shows a conservative estimate of which communities are at risk of post-pandemic eviction, displacement, and long-term poverty."
+    href: "https://www.evictionresearch.net/hprm"
+    more: "Read More"
+    newtab: true
+  - title: "Rooted In Marin: Strategies for Anti-Displacement"
+    kind: reports
+    label: "Report"
+    date: "2025"
+    month: "May 2025"
+    img: "images/research&news/2025_RIM.png"
+    by: "Community Planning Collaborative, Timothy Thomas"
+    body: "Examines Marin County&#39;s housing crisis and recommends policies to prevent displacement."
+    href: "https://www.rootedinmarin.org"
+    more: "Read More"
+    newtab: true
+  - title: "Evicting the American Dream"
+    kind: news
+    label: "News"
+    date: "2025"
+    month: "Mar 2025"
+    video: "https://player.vimeo.com/video/1061006434"
+    video_title: "Evicting the American Dream — Trailer"
+    by: "David Barnhart, Counter Stories Productions"
+    body: "Film examining the structural causes and possible prevention of housing insecurity and homelessness."
+    href: "https://www.amazon.com/Evicting-American-Dream-David-Barnhart/dp/B0FSKZFKDT"
+    more: "Watch Here"
+    newtab: true
+    aria: "Watch the documentary Evicting the American Dream on Amazon"
+  - title: "Evaluating tenant-landlord tensions using generative AI on online tenant forums"
+    kind: articles
+    label: "Article"
+    date: "2025"
+    month: "Mar 2025"
+    img: "images/research&news/2025_ETLTUGAIoOTF.png"
+    fit: "0px"
+    by: "Xin Chen, Cheng Ren, Timothy A. Thomas"
+    body: "Uses Reddit forums and generative AI to identify tenant-landlord conflicts, finding concerns over fees, utilities, and policy changes."
+    href: "https://link.springer.com/article/10.1007/s42001-025-00378-8"
+    more: "Read More"
+    newtab: true
+  - title: "Washington State Eviction Filings"
+    kind: reports
+    label: "Report"
+    date: "2024"
+    month: "Dec 2024"
+    img: "images/research&news/2024_WSEF.png"
+    fit: "2px"
+    by: "Timothy Thomas, Mia Schwinghammer"
+    body: "Eviction filings in Washington State, by county."
+    href: "https://evictionresearch.net/washington"
+    more: "Read More"
+    newtab: true
+  - title: "Toward a National Eviction Data Collection Strategy Using Natural Language Processing"
+    kind: articles
+    label: "Article"
+    date: "2024"
+    img: "images/research&news/2024_TaNEDCSUNLP.png"
+    fit: "0px"
+    by: "Timothy Thomas, Alex Ramiller, Cheng Ren, Ott Toomet"
+    body: "A natural language processing and demographic-estimation pipeline that turned 111,740 Washington eviction court records into research-ready data, with steps for applying it to other states&#39; records."
+    href: "cityscape-2024.html"
+    more: "Read summary"
+    extra_href: "https://evictionresearch.net/assets/papers/thomas_ramiller_ren_toomet_2024_cityscape_26-1.pdf"
+    extra_label: "Full PDF (Cityscape · HUD PD&R)"
+  - title: "Will there be water? Climate change, housing needs, and future water demand in California"
+    kind: articles
+    label: "Article"
+    date: "2024"
+    month: "Oct 2024"
+    img: "images/research&news/2024_WTBW.png"
+    fit: "0px"
+    by: "Tamara S. Wilson, Paul C. Selmants, Ryan M. Boynton, Timothy Thomas, et al."
+    body: "Finds climate change and agriculture will be the primary drivers of groundwater scarcity in California&#39;s Central Coast through 2060."
+    href: "https://doi.org/10.1016/j.jenvman.2024.122256"
+    more: "Read More"
+    newtab: true
+  - title: "Oregon Eviction Filings"
+    kind: reports
+    label: "Report"
+    date: "2024"
+    month: "Jul 2024"
+    img: "images/research&news/2024_OEF.png"
+    by: "Timothy Thomas, Hannah Moore"
+    body: "Eviction filings in Oregon, by county."
+    href: "https://evictionresearch.net/oregon/"
+    more: "Read More"
+    newtab: true
+  - title: "Racial Disparities in Oregon State Eviction Filings: Quarter 1, 2024 Report"
+    kind: reports
+    label: "Report"
+    date: "2024"
+    month: "May 2024"
+    img: "images/research&news/2024_RDiOSEF.png"
+    by: "Timothy Thomas, Hannah Moore, Natalie Cholula"
+    body: "Finds Oregon eviction filings at a historic high and racial disparities at the widest recorded, with Black and Latinx renters most affected."
+    href: "https://evictionresearch.net/oregon/reports/Oregon_Racial_Disparities_Report_2024_q1.pdf"
+    more: "Read More"
+    newtab: true
+  - title: "Targeted, Harassed, and Displaced: The Role of Discrimination in Oregon Evictions"
+    kind: articles
+    label: "Article"
+    date: "2024"
+    img: "images/research&news/2024_THaD.png"
+    fit: "5px"
+    by: "Alex Farrington, Natalie J. Cholula, Lisa Bates"
+    body: "A conversation with marginalized Oregon tenants about their experiences of unfair, malicious, or prejudicial treatment during the eviction process."
+    href: "https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?article=1387&context=usp_fac"
+    more: "Read More"
+    newtab: true
+  - title: "Neighborhood gentrification, displacement, and severe maternal morbidity in California"
+    kind: articles
+    label: "Article"
+    date: "2023"
+    month: "Oct 2023"
+    img: "images/research&news/neighborhood_gentrification.png"
+    by: "Xing Gao, Timothy Thomas, Rachel Morello-Frosch, Amani M. Allen, et al."
+    body: "Assesses the association between measures of gentrification and severe maternal morbidity."
+    href: "https://doi.org/10.1016/j.socscimed.2023.116196"
+    more: "Read More"
+    newtab: true
+  - title: "Eviction for Children During the Pandemic"
+    kind: reports
+    label: "Report"
+    date: "2023"
+    img: "images/research&news/children_nat&#39;l_academies.jpg.html.jpeg"
+    by: "Timothy A. Thomas, Amit Cohen, Julia Greenberg"
+    body: "A contribution to a National Academies of Sciences, Engineering, and Medicine report on how COVID-19 affected children and families, including housing instability."
+    href: "https://www.nationalacademies.org/read/26809/chapter/1"
+    more: "Read More"
+    newtab: true
+  - title: "San Diego Anti-Displacement Study Existing Conditions Report"
+    kind: reports
+    label: "Report"
+    date: "2023"
+    month: "Jun 2023"
+    img: "images/research&news/sandiego_anti_disp.png"
+    by: "Julia Greenberg, Timothy Thomas, Paul La Farga, Farzad Mashhood"
+    body: "Estimates displacement risk in neighborhoods across San Diego."
+    href: "https://urban-displacement.github.io/edr-sandag/index.html#index"
+    more: "Read More"
+    newtab: true
+  - title: "&#39;Flood of evictions&#39; looms in Los Angeles as pandemic tenant protections expire"
+    kind: news
+    label: "News"
+    date: "2022"
+    month: "Dec 2022"
+    img: "images/research&news/flood_of_evictions.png"
+    by: "Danielle Kaye"
+    body: "As pandemic-era tenant protections expire in Los Angeles, many low-income renters who have fallen behind on rent face a looming surge of evictions amid rising housing costs and insufficient aid."
+    href: "https://www.npr.org/2022/12/03/1140078409/flood-of-evictions-looms-in-los-angeles-as-pandemic-tenant-protections-expire"
+    more: "Read More"
+    newtab: true
+  - title: "Urban Displacement Project’s Salt Lake City Displacement Data Analysis"
+    kind: reports
+    label: "Report"
+    date: "2022"
+    month: "Jul 2022"
+    img: "images/research&news/urban_disp_saltlake.png"
+    by: "Timothy Thomas, Julia Greenberg"
+    body: "Estimates displacement risk in neighborhoods across Salt Lake City."
+    href: "https://urban-displacement.github.io/edr-ut/slc_edr_report/#index"
+    more: "Read More"
+    newtab: true
+  - title: "Rental Eviction and the COVID-19 Pandemic: Averting a Looming Crisis"
+    kind: reports
+    label: "Report"
+    date: "2022"
+    img: "images/research&news/looming.png"
+    by: "National Academies of Sciences, Engineering, and Medicine"
+    body: "Methods to reduce rental housing instability and evictions from the National Academies of Sciences, Engineering, and Medicine."
+    href: "https://www.nationalacademies.org/read/26106/chapter/1"
+    more: "Read More"
+    newtab: true
+  - title: "Minnesota Eviction Filings"
+    kind: reports
+    label: "Report"
+    date: "2022"
+    img: "images/research&news/minnesota.png"
+    by: "Julia Greenberg, Ashley Santos, Hannah Moore, Timothy A. Thomas et al."
+    body: "Eviction filings in Minnesota."
+    href: "https://evictionresearch.net/minnesota/"
+    more: "Read More"
+    newtab: true
+  - title: "Indiana Eviction Filings"
+    kind: reports
+    label: "Report"
+    date: "2022"
+    img: "images/research&news/indiana.png"
+    by: "Ian Castro, Julia Greenberg, Hannah Moore, Timothy A. Thomas et al."
+    body: "Eviction filings in Indiana."
+    href: "https://evictionresearch.net/indiana/"
+    more: "Read More"
+    newtab: true
+  - title: "Indiana had one of the highest eviction rates in the country before and during the pandemic"
+    kind: news
+    label: "News"
+    date: "2022"
+    month: "Oct 2022"
+    img: "images/research&news/wfyi_article.png"
+    by: "Benjamin Thorp"
+    body: "Indiana had persistently high eviction rates before and during the pandemic, with filings close to historic levels despite federal moratoriums and falling hardest on Black and low-income communities."
+    href: "https://www.wfyi.org/news/articles/indiana-had-one-of-the-highest-eviction-rates-in-the-country-before-and-during-the-pandemic-accordi"
+    more: "Read More"
+    newtab: true
+  - title: "Dayton, Ohio Eviction Filings"
+    kind: reports
+    label: "Report"
+    date: "2022"
+    month: "Jul 2022"
+    img: "images/research&news/dayton.png"
+    by: "Timothy Thomas, Hannah Moore, Amit Cohen, Julia Greenberg"
+    body: "Eviction filings in Dayton, Ohio, by census tract."
+    href: "https://evictionresearch.net/ohio/dayton"
+    more: "Read More"
+    newtab: true
+  - title: "Delaware Eviction Filings"
+    kind: reports
+    label: "Report"
+    date: "2022"
+    month: "Jul 2022"
+    img: "images/research&news/delaware.png"
+    by: "Xin Chen, Julia Greenberg, Hannah Moore, Amit Cohen, Timothy A. Thomas"
+    body: "Eviction filings in Delaware, by census tract."
+    href: "https://evictionresearch.net/delaware/"
+    more: "Read More"
+    newtab: true
+  - title: "Facing Eviction with KQED&#39;s &quot;SOLD OUT&quot; Podcast"
+    kind: news
+    label: "News"
+    date: "2021"
+    month: "Nov 2021"
+    img: "images/research&news/kqed_soldout.png"
+    by: "Erin Baldassari, Molly Solomon"
+    body: "An episode of KQED&#39;s &quot;SOLD OUT&quot; podcast about facing eviction."
+    href: "https://www.youtube.com/watch?v=NIwODvf3NkQ"
+    more: "Watch Here"
+    newtab: true
+  - title: "U.S. Eviction Filing Patterns in 2020"
+    kind: reports
+    label: "Report"
+    date: "2021"
+    month: "Apr 2021"
+    img: "images/research&news/US_evic_filings2020.png"
+    by: "Peter Hepburn, Renee Louis, Joe Fish, Timothy A. Thomas, et al."
+    body: "Analyzes U.S. eviction court records during 2020 to show that pandemic-era eviction moratoria significantly reduced filings, but that filings rebounded when protections lapsed, disproportionately affecting Black and female renters."
+    href: "https://journals.sagepub.com/doi/full/10.1177/23780231211009983"
+    more: "Read More"
+    newtab: true
+  - title: "Uneven Evictions: Who gets evicted in Washington?"
+    kind: news
+    label: "News"
+    date: "2020"
+    month: "Jun 2020"
+    img: "images/research&news/washington_news.PNG"
+    by: "Kim Eckart"
+    body: "Summarizes a study showing that women and Black and Latinx renters in Washington State face eviction at higher rates than other renters."
+    href: "https://magazine.washington.edu/feature/uneven-evictions/"
+    more: "Read More"
+    newtab: true
+  - title: "The Urban Displacement Replication Project"
+    kind: reports
+    label: "Report"
+    date: "2020"
+    img: "images/research&news/urban_disp_replication_proj.png"
+    by: "Tim Thomas, Carson Hartmann, Anna Driscoll, Karen Chapple, et al."
+    body: "A standard, replicable method for classifying gentrification, displacement, and exclusion in U.S. cities, using housing costs, demographics, and market pressure."
+    href: "https://www.urbandisplacement.org/wp-content/uploads/2021/07/udp_replication_project_methodology_10.16.2020-converted.pdf"
+    more: "Read More"
+    newtab: true
+  - title: "Sensitive Communities in California: Mapping Vulnerability and Displacement Pressure"
+    kind: reports
+    label: "Report"
+    date: "2020"
+    month: "Jan 2020"
+    img: "images/research&news/sensitive.png"
+    by: "Anna Cash, Timothy A. Thomas, Carson Hartman, Karen Chapple"
+    body: "Mapping tool identifying sensitive communities in California through a combination of social vulnerability (low-income, people of color, rent burden) and market pressures (rising rent and rent gaps) to spotlight areas at risk of displacement. It finds roughly 27% of census tracts are sensitive, concentrated in communities of color and renter-heavy neighborhoods."
+    href: "https://www.urbandisplacement.org/blog/sensitive-communities-in-california-mapping-vulnerability-and-displacement-pressure/"
+    more: "Read More"
+    newtab: true
+  - title: "Baltimore Eviction Risk Map"
+    kind: reports
+    label: "Report"
+    date: "2020"
+    img: "images/research&news/baltimore.png"
+    by: "Tim Thomas, Ian Kennedy, Alex Ramiller, Ott Toomet et al."
+    body: "Map of Baltimore, Maryland eviction risk by census tract."
+    href: "https://evictionresearch.net/maryland/maps/baltimore.html"
+    more: "Read More"
+    newtab: true
+  - title: "The State of Evictions: Results from the University of Washington Evictions Project"
+    kind: reports
+    label: "Report"
+    date: "2019"
+    img: "images/research&news/UW_evictions_proj.PNG"
+    by: "Timothy Thomas, Ott Toomet, Ian Kennedy, Alex Ramiller"
+    body: "Finds Washington evictions were widespread and racially unequal before the pandemic, Black renters and women disproportionately affected amid rising rents and declining affordable housing."
+    href: "https://evictionresearch.net/washington/report/State_of_Evictions_2020/"
+    more: "Read More"
+    newtab: true
+  - title: "Formal Social Control in Changing Neighborhoods: Racial Implications of Neighborhood Context on Reactive Policing"
+    kind: articles
+    label: "Article"
+    date: "2018"
+    month: "Dec 2018"
+    img: "images/research&news/social_control.png"
+    by: "Charles C. Lanfear, Lindsey R. Beach, Timothy Thomas"
+    body: "Examines how neighborhood change and race shape police responses to incidents."
+    href: "https://journals.sagepub.com/doi/pdf/10.1111/cico.12346"
+    more: "Read More"
+    newtab: true
+  - title: "Measures of Human Mobility Using Mobile Phone Records Enhanced with GIS Data"
+    kind: articles
+    label: "Article"
+    date: "2015"
+    month: "Jul 2015"
+    img: "images/research&news/rwanda_mobile.png"
+    by: "Nathalie E. Williams, Timothy Thomas, Matthew Dunbar, Nathan Eagle, et al."
+    body: "Combines mobile phone records with GIS data to measure human mobility."
+    href: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0133630"
+    more: "Read More"
+    newtab: true
+
+site_footer:
+  # Canonical wording from library/ORG.md. Do not paraphrase, and never write
+  # "housed in"; it reads as a campus unit.
+  affiliation: >-
+    A research program led by Dr.&nbsp;Tim Thomas, Assistant Researcher in the
+    UC Berkeley Department of Sociology, which serves as its academic home.
+    Affiliated with the Berkeley Institute for Data Science.
+  copyright: "© 2026 Eviction Research Network · University of California, Berkeley"
+  accessibility:
+    label: "Report a web accessibility issue"
+    href: "https://dap.berkeley.edu/get-help/report-web-accessibility-issue"
+  # The home page's footer, column for column; "Maps & profiles" points back
+  # at index.html#atlas.
+  columns:
+    - heading: "Data"
+      links:
+        - label: "Maps &amp; profiles"
+          href: "index.html#atlas"
+        - label: "HPRM risk maps"
+          href: "https://evictionresearch.net/hprm/"
+          newtab: true
+        - label: "U.S. Eviction Data Directory"
+          href: "eviction-data-atlas.html"
+          newtab: true
+        - label: "The State of Eviction Data"
+          href: "state-of-eviction-data/"
+          newtab: true
+    - heading: "Research"
+      links:
+        - label: "Publications"
+          href: "research.html"
+          newtab: true
+        - label: "What works"
+          href: "policy.html"
+          newtab: true
+        - label: "Methodology"
+          href: "methodology.html"
+          newtab: true
+        - label: "Understanding eviction"
+          href: "understanding-eviction.html"
+          newtab: true
+        - label: "News &amp; press"
+          href: "news.html"
+          newtab: true
+    - heading: "Contact"
+      links:
+        - label: "evictions@berkeley.edu"
+          href: "mailto:evictions@berkeley.edu?Subject=Contact%20through%20website"
+        - label: "Bluesky"
+          href: "https://bsky.app/profile/evictionresearch.bsky.social"
+          newtab: true
+        - label: "LinkedIn"
+          href: "https://www.linkedin.com/company/evictionresearch/"
+          newtab: true
+        - label: "GitHub"
+          href: "https://github.com/evictionresearch"
+          newtab: true
+
+format: news-html
+output-file: news.html
+---

@@ -167,3 +167,27 @@
 @media (max-width: 560px) {
   .statrow { grid-template-columns: 1fr; }
 }
+
+/* Hover notes — [term]{.tip data-tip="…"} spans from policy.qmd, the same
+   pattern as the HPRM jurisdiction reports. A dotted underline marks the
+   term; assets/js/tipnotes.js shows the note in one shared bubble and keeps
+   it inside the window. In print the underline and bubble are dropped. */
+.tip { border-bottom: 1px dotted var(--muted); cursor: help; }
+.tip:hover, .tip:focus { border-bottom-color: var(--accent-deep); outline: none; }
+.tip:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+.tip-bubble {
+  position: fixed; z-index: 70; display: none;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 9px 12px;
+  font-size: 12.5px; font-weight: 400; line-height: 1.45;
+  letter-spacing: 0; text-transform: none;
+  color: #fff; background: var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(25, 34, 44, 0.22);
+  pointer-events: none;
+}
+.tip-bubble.is-open { display: block; }
+@media print {
+  .tip { border-bottom: none; cursor: auto; }
+  .tip-bubble { display: none !important; }
+}

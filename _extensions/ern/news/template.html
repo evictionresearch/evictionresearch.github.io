@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>$title$</title>
+  <link rel="canonical" href="$meta.canonical$">
+  <meta name="description" content="$meta.description$">
+  <meta name="keywords" content="$meta.keywords$">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="$meta.og_title$">
+  <meta property="og:description" content="$meta.short_description$">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="$meta.canonical$">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Inter is the canonical ERN brand font (decided 2026-04-29, see BRAND.md). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="assets/css/ern-2026.css" rel="stylesheet">
+  <link href="assets/css/news-2026.css" rel="stylesheet">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ─────────── Header ─────────── -->
+  <header class="head">
+    <div class="wrap head-in">
+      <a href="index.html" aria-label="Eviction Research Network — home">
+        <img src="$logos.logo$" alt="Eviction Research Network">
+      </a>
+      <nav class="nav" aria-label="Primary">
+$for(nav)$        <a$if(nav.button)$ class="btn sm"$endif$ href="$nav.href$"$if(nav.current)$ aria-current="page"$endif$$if(nav.newtab)$ target="_blank" rel="noopener noreferrer"$endif$>$nav.label$</a>
+$endfor$      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ─────────── Hero ─────────── -->
+    <section id="top" class="wrap news-hero">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">$crumbs.home$</a></li>
+          <li aria-current="page">$crumbs.here$</li>
+        </ol>
+      </nav>
+      <h1>$hero.h1_lead$ <em>$hero.h1_em$</em></h1>
+      <h2 class="visually-hidden">$hero.h2_hidden$</h2>
+    </section>
+
+    <!-- ─────────── Posts ─────────── -->
+    <section id="projects" class="wrap news-sec">
+      <div class="pills" role="group" aria-label="$filter_tabs.label$">
+$for(filter_tabs.tabs)$        <button class="pill" type="button" data-filter="$it.kind$" aria-pressed="$if(it.on)$true$else$false$endif$">$it.label$</button>
+$endfor$      </div>
+
+      <div class="cards news-cards">
+$for(posts)$        <article class="card news-card" data-kind="$it.kind$">
+$if(it.video)$          <div class="news-img news-video">
+            <iframe src="$it.video$" title="$it.video_title$" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+$else$          <div class="news-img$if(it.fit)$ fit$endif$"$if(it.fit)$ style="--img-pad: $it.fit$;"$endif$>
+            <img src="$it.img$" alt="$it.alt$" loading="lazy">
+          </div>
+$endif$          <span class="kicker">$it.label$ · $it.date$</span>
+          <h3>$it.title$</h3>
+          <p class="news-by">$it.by$</p>
+          <p>$it.body$</p>
+          <a class="more$if(it.nostretch)$$else$ stretch$endif$" href="$it.href$"$if(it.newtab)$ target="_blank" rel="noopener noreferrer"$endif$$if(it.aria)$ aria-label="$it.aria$"$endif$>$it.more$</a>
+$if(it.extra_href)$          <a class="news-extra" href="$it.extra_href$" target="_blank" rel="noopener noreferrer">$it.extra_label$</a>
+$endif$        </article>
+$endfor$      </div>
+    </section>
+
+  </main>
+
+  <!-- ─────────── Footer ─────────── -->
+  <footer class="foot" role="contentinfo">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img src="$logos.logo_stacked_reversed$" alt="Eviction Research Network">
+        <!-- UC Berkeley Sociology departmental lockup, approved for this site by
+             Brand Protection (Project #1008, 2026-09-02). Official file, white on
+             its own Berkeley Blue ground; never recolor or crop it. -->
+        <a class="foot-berkeley" href="https://sociology.berkeley.edu" target="_blank" rel="noopener noreferrer"><img src="$logos.berkeley_lockup_reversed$" alt="UC Berkeley Sociology"></a>
+        <!-- Affiliation wording is canonical, from library/ORG.md. Do not
+             paraphrase and never write "housed in", which reads as a campus
+             unit. IGS, UDP and CDSS are historical, not current, affiliations. -->
+        <p>$site_footer.affiliation$</p>
+      </div>
+$for(site_footer.columns)$      <div class="foot-col">
+        <span>$it.heading$</span>
+$for(it.links)$        <a href="$it.href$"$if(it.newtab)$ target="_blank" rel="noopener noreferrer"$endif$>$it.label$</a>
+$endfor$      </div>
+$endfor$    </div>
+    <div class="foot-bar">
+      <div class="wrap">
+        <span>$site_footer.copyright$</span>
+        <span><a href="$site_footer.accessibility.href$" target="_blank" rel="noopener noreferrer">$site_footer.accessibility.label$</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Filter tabs: show the cards of one kind, or all of them. Without
+       JavaScript every card stays visible. -->
+  <script>
+    (function () {
+      var pills = document.querySelector('.pills');
+      var cards = [].slice.call(document.querySelectorAll('.news-card'));
+      if (!pills || !cards.length) return;
+      pills.addEventListener('click', function (e) {
+        var b = e.target.closest('.pill');
+        if (!b) return;
+        pills.querySelectorAll('.pill').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        var kind = b.getAttribute('data-filter') || '';
+        cards.forEach(function (c) {
+          var hit = !kind || c.getAttribute('data-kind') === kind;
+          c.hidden = !hit;
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

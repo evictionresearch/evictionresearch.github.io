@@ -1,0 +1,39 @@
+# GitHub Pages builds this site with Jekyll. Everything tracked is served
+# unless it is listed here, so working files stay out of the public site.
+# Added 2026-11-05 after the site-wide review found code/ and docs/ served.
+# Note: setting exclude replaces Jekyll's default list, so the defaults are
+# repeated at the top.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - code/
+  - docs/
+  # archive/ is kept off the site except archive/png/ern_favicon.png, which
+  # about 30 state profile pages in other ERN repos load by absolute URL
+  # (2026-11-11 census). Jekyll treats each entry as a path prefix, so the
+  # entries below name everything in archive/ except that one file. Once no
+  # page links the favicon there, replace them all with "archive/".
+  - archive/_Evictions
+  - archive/1A
+  - archive/3C
+  - archive/ERN_LOGO_
+  - archive/banner3c.png
+  - archive/box1a.png
+  - archive/eps
+  - archive/ern_header
+  - archive/ern_main.png
+  - archive/jpg
+  - archive/UpConstruction_copy
+  - archive/png/color
+  - archive/png/monotone
+  - archive/png/reversed
+  - archive/png/whitered
+  - archive/png/Screen Shot
+  - "*.qmd"
+  - "*.md"
+  - "*.r"
+  - "*.R"
+  - "*.py"
+  - "*.mjs"

@@ -15,19 +15,19 @@
     "links": 30,
     "pubs": 30
   },
-  "links_last_checked": "2026-10-12",
+  "links_last_checked": "2026-11-16",
   "links_last_result": {
-    "blocked": 88,
-    "checked": 638,
-    "failed": 40,
-    "internal_missing": 14
+    "blocked": 64,
+    "checked": 658,
+    "failed": 44,
+    "internal_missing": 17
   },
   "links_last_reviewed": "2026-08-26",
   "pubs_last_result": {
-    "candidates": 42,
+    "candidates": 45,
     "query_errors": 0,
-    "since": "2026-08-26"
+    "since": "2026-10-08"
   },
   "pubs_last_reviewed": "2026-10-08",
-  "pubs_last_swept": "2026-10-08"
+  "pubs_last_swept": "2026-11-16"
 }

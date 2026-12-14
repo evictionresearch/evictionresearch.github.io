@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-header-style="plate">
-
-<head>
-  <meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>News &amp; Press - Eviction Research Network</title>
   <link rel="canonical" href="https://evictionresearch.net/news.html">
-  <meta name="description" content="Recent research, publications, and press from the Eviction Research Network — a UC Berkeley team studying eviction, displacement, and housing precarity.">
+  <meta name="description" content="Recent research, publications, and press from the Eviction Research Network, a UC Berkeley team studying eviction, displacement, and housing precarity.">
   <meta name="keywords" content="eviction research, housing precarity, displacement, UC Berkeley, HUD ERA, research news">
 
   <!-- Open Graph -->
@@ -19,1403 +16,491 @@
   <link href="assets/img/favicon.png" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
-  <!-- Font — Inter (single canonical ERN brand family, see BRAND.md). Async-loaded to avoid render-blocking. -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <!-- Inter is the canonical ERN brand font (decided 2026-04-29, see BRAND.md). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
-  <!-- Critical above-the-fold CSS (2026-04-20 perf pass) -->
-  <style>
-    :root{--default-font:"Inter",-apple-system,system-ui,"Segoe UI","Helvetica Neue",Arial,sans-serif;--heading-font:"Inter",sans-serif;--nav-font:"Inter",sans-serif;--background-color:#fff;--default-color:#223754;--heading-color:#223754;--accent-color:#F9322B;--contrast-color:#fff;--nav-color:rgba(255,255,255,.55);--nav-hover-color:#fff;scroll-behavior:smooth}
-    .dark-background{--background-color:#19222C;--default-color:#fff;--heading-color:#fff;--surface-color:#223754;--contrast-color:#fff}
-    body{color:var(--default-color);background-color:var(--background-color);font-family:var(--default-font);margin:0}
-    h1,h2,h3,h4,h5,h6{color:var(--heading-color);font-family:var(--heading-font)}
-    .header{background-color:rgba(255,255,255,0);color:#fff;padding:20px 0;z-index:997;position:fixed;top:0;left:0;right:0}
-    .header .logo img{max-height:60px;width:auto}
-    .page-title{padding:160px 0 60px;text-align:center;position:relative}
-    .section{padding:60px 0;scroll-margin-top:92px;overflow:clip}
-    /* Skip link + a11y utilities (inlined so they work before main.css loads) */
-    .skip-link{position:absolute;left:8px;top:-48px;background:#fff;color:var(--heading-color);padding:10px 16px;border-radius:4px;z-index:10000;font-weight:600;font-family:var(--heading-font);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:top .15s}
-    .skip-link:focus,.skip-link:focus-visible{top:8px;outline:3px solid var(--accent-deep);outline-offset:2px}
-    .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
-    a:focus-visible,button:focus-visible{outline:3px solid var(--accent-deep);outline-offset:2px}
-    .mobile-nav-toggle{background:transparent;border:0;color:inherit;font-size:28px;padding:8px;cursor:pointer}
-    .portfolio-filters li{cursor:pointer}
-    .portfolio-filters li[aria-pressed="true"]{background:var(--accent-deep);color:#fff}
-      /* 2026-04-22: inline logo-swap rules so reversed logo renders before main.css loads async. */
-    .header .logo .logo-dark-bg{display:block}
-    .header .logo .logo-light-bg{display:none}
-    .scrolled .header .logo .logo-dark-bg{display:none}
-    .scrolled .header .logo .logo-light-bg{display:block}
-  </style>
-
-  <!-- Bootstrap (sync for stable layout) -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Non-critical CSS (async; this page uses AOS + Isotope — no Glightbox/Swiper) -->
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="assets/css/main.css" rel="stylesheet" media="print" onload="this.media='all'">
-  <link href="assets/css/v5b.css" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript>
-    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-    <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-    <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
-    <link href="assets/css/main.css" rel="stylesheet">
-    <link href="assets/css/v5b.css" rel="stylesheet">
-  </noscript>
-  <style>
-    /* post-item cards shouldn’t show any outline */
-    .recent-blog-posts .post-img img {
-      border: none !important;
-    }
-    .recent-blog-posts .post-img {
-      height: 240px;
-      min-height: 240px;
-      max-height: 240px;
-    }
-    .recent-blog-posts .post-img.white-border {
-      box-sizing: border-box;
-      padding: var(--img-padding, 20px);
-      background: #fff;
-    }
-    .recent-blog-posts .post-img.white-border img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .recent-blog-posts .post-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    /* portfolio items get a consistent black border instead */
-    .portfolio-item img {
-      border: 2px solid #000 !important;
-    }
-
-    /* overlay year on video cards */
-    .post-img.video-overlay {
-      position: relative;
-    }
-    .post-img.video-overlay.video-with-border {
-      box-sizing: border-box;
-      padding: 12px;
-      background: #fff;
-      overflow: hidden;
-    }
-    .post-img.video-overlay.video-with-border .ratio {
-      transition: 0.5s;
-    }
-    .post-item:hover .post-img.video-overlay.video-with-border .ratio {
-      transform: scale(1.1);
-    }
-    .post-img.video-overlay .post-date {
-
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      background-color: var(--accent-deep);
-      color: var(--contrast-color);
-      text-transform: uppercase;
-      font-size: 13px;
-      padding: 6px 12px;
-      font-weight: 500;
-      z-index: 4;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .post-img.video-overlay .video-click-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      background-color: transparent;
-      cursor: pointer;
-    }
-
-    .post-item.video-link-card .readmore {
-      color: color-mix(in srgb, var(--default-color), transparent 40%);
-      transition: 0.3s;
-    }
-
-    .post-item.video-link-card:hover .readmore {
-      color: var(--accent-deep);
-    }
-  </style>
-
-  <!-- =======================================================
-  * Template Name: UpConstruction
-  * Template URL: https://bootstrapmade.com/upconstruction-bootstrap-construction-website-template/
-  * Updated: Jun 29 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <link href="assets/css/ern-2026.css" rel="stylesheet">
+  <link href="assets/css/news-2026.css" rel="stylesheet">
 </head>
 
-<body class="projects-page">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Skip link — jumps keyboard/screen-reader users past nav to main content -->
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header id="header" class="header d-flex align-items-center fixed-top" role="banner">
-    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-
-      <a href="index.html" class="logo d-flex align-items-center" aria-label="Eviction Research Network — Home">
-        <img src="images/ern_logo/1Av2/EvictionStudy_logo_v09_1A_LOGO_BANNER_REV.png" alt="Eviction Research Network" class="logo-dark-bg">
-        <img src="images/ern_logo/1Av2/EvictionStudy_logo_v09_1A_LOGO_BANNER.png" alt="" aria-hidden="true" class="logo-light-bg">
+  <!-- ─────────── Header ─────────── -->
+  <header class="head">
+    <div class="wrap head-in">
+      <a href="index.html" aria-label="Eviction Research Network — home">
+        <img src="images/ern_logo/1Av2/EvictionStudy_logo_v09_1A_LOGO_BANNER.png" alt="Eviction Research Network">
       </a>
-
-      <nav id="navmenu" class="navmenu" aria-label="Primary">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li class="dropdown"><a href="#" aria-haspopup="true" aria-expanded="false"><span>Maps &amp; Profiles</span> <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
-            <ul>
-              <li><a href="https://evictionresearch.net/california/" target="_blank" rel="noopener noreferrer">California</a></li>
-              <li><a href="https://evictionresearch.net/delaware/" target="_blank" rel="noopener noreferrer">Delaware</a></li>
-              <li><a href="https://evictionresearch.net/indiana/" target="_blank" rel="noopener noreferrer">Indiana</a></li>
-              <li><a href="https://evictionresearch.net/maryland/report/baltimore.html" target="_blank" rel="noopener noreferrer">Maryland</a></li>
-              <li><a href="https://evictionresearch.net/minnesota/" target="_blank" rel="noopener noreferrer">Minnesota</a></li>
-              <li><a href="https://evictionresearch.net/ohio/dayton.html" target="_blank" rel="noopener noreferrer">Ohio</a></li>
-              <li><a href="https://evictionresearch.net/oregon/" target="_blank" rel="noopener noreferrer">Oregon</a></li>
-              <li><a href="https://evictionresearch.net/washington/" target="_blank" rel="noopener noreferrer">Washington</a></li>
-            </ul>
-          </li>
-          <li><a href="news.html" aria-current="page" class="active">News</a></li>
-          <li><a href="methodology.html">Methodology</a></li>
-          <li class="dropdown"><a href="#" aria-haspopup="true" aria-expanded="false"><span>Reports</span> <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
-            <ul>
-              <li><a href="state-eviction-timeframes/">State Eviction Timeframes</a></li>
-              <li><a href="understanding-eviction.html">Understanding Eviction</a></li>
-              <li><a href="cityscape-2024.html">Data Methodology (Cityscape 2024)</a></li>
-            </ul>
-          </li>
-          <li class="dropdown"><a href="#" aria-haspopup="true" aria-expanded="false"><span>Resources</span> <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
-            <ul>
-              <li><a href="resources.html">Eviction Help</a></li>
-              <li><a href="research.html">Other Eviction Research</a></li>
-              <li><a href="glossary.html">Glossary</a></li>
-            </ul>
-          </li>
-          <li><a href="mailto:evictions@berkeley.edu?Subject=Contact%20through%20Evictions%20Study%20website">Contact</a></li>
-        </ul>
-        <button class="mobile-nav-toggle d-xl-none bi bi-list" type="button" aria-label="Toggle navigation menu" aria-controls="navmenu" aria-expanded="false"></button>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#atlas">Maps &amp; Profiles</a>
+        <a href="https://evictionresearch.net/hprm/" target="_blank" rel="noopener noreferrer">HPRM</a>
+        <a href="index.html#research">Research</a>
+        <a href="policy.html" target="_blank" rel="noopener noreferrer">What works</a>
+        <a href="about.html" target="_blank" rel="noopener noreferrer">About</a>
+        <a class="btn sm" href="index.html#partner">Contact</a>
       </nav>
-
     </div>
   </header>
 
-  <main id="main" class="main" role="main">
+  <main id="main">
 
-    <!-- ======= Hero (v5b) ======= -->
-    <section class="v5b-section">
-      <div class="v5b-page" style="padding-top: 60px; padding-bottom: 32px;">
-        <nav class="breadcrumbs" aria-label="Breadcrumb" style="margin-bottom: 24px;">
-          <ol style="list-style: none; padding: 0; margin: 0; display: flex; gap: 10px; font-size: 13px; color: var(--muted);">
-            <li><a href="index.html" style="color: var(--navy-soft); text-decoration: none;">Home</a></li>
-            <li>·</li>
-            <li aria-current="page">Research &amp; News</li>
-          </ol>
-        </nav>
-        <p class="kicker">Output</p>
-        <h1 class="section-title" style="font-size: clamp(2.4rem, 5vw, 3.6rem); max-width: 28ch;">Research <em>&amp; News</em>.</h1>
-        <h2 class="visually-hidden">Publications and news</h2>
+    <!-- ─────────── Hero ─────────── -->
+    <section id="top" class="wrap news-hero">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li aria-current="page">News and press</li>
+        </ol>
+      </nav>
+      <h1>News <em>and press</em></h1>
+      <h2 class="visually-hidden">Publications and news</h2>
+    </section>
+
+    <!-- ─────────── Posts ─────────── -->
+    <section id="projects" class="wrap news-sec">
+      <div class="pills" role="group" aria-label="Filter posts by type">
+        <button class="pill" type="button" data-filter="" aria-pressed="true">All</button>
+        <button class="pill" type="button" data-filter="reports" aria-pressed="false">Reports</button>
+        <button class="pill" type="button" data-filter="articles" aria-pressed="false">Articles</button>
+        <button class="pill" type="button" data-filter="news" aria-pressed="false">News</button>
+      </div>
+
+      <div class="cards news-cards">
+        <article class="card news-card" data-kind="news">
+          <div class="news-img fit" style="--img-pad: 18px;">
+            <img src="images/research&amp;news/2024_TaNEDCSUNLP.png" alt="ERN's NLP data-collection pipeline underpinning the Washington statewide eviction-data effort" loading="lazy">
+          </div>
+          <span class="kicker">News · 2026</span>
+          <h3>Washington Joins the Eviction Data Response Network</h3>
+          <p class="news-by">Eviction Research Network, UW Housing Futures Center</p>
+          <p>New America selected Washington for its Eviction Data Response Network (EDRN) 2026–2028 cohort. The University of Washington's Housing Futures Center and ERN will extend the address-level data collection behind ERN's <em>Cityscape</em> study across Washington's 39 county courts, with a goal of covering at least 80% of the state's renters.</p>
+          <a class="more stretch" href="https://www.newamerica.org/insights/state-partners-join-eviction-data-response-network/" target="_blank" rel="noopener noreferrer" aria-label="Read New America's announcement of the EDRN 2026 state partners">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img fit" style="--img-pad: 18px;">
+            <img src="images/research&amp;news/2026_SET.png" alt="Chart: the fastest lawful eviction runs 5 to 56 days depending on the state" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2026</span>
+          <h3>State Eviction Timeframes: How Fast Each State's Eviction Clock Runs</h3>
+          <p class="news-by">Eviction Research Network</p>
+          <p>Statutory eviction clocks for all 50 states and D.C., rebuilt element-by-element from each state's current statutes and court rules and verified against primary law. The fastest lawful nonpayment eviction runs 5 to 56 days depending on the state, and 34 jurisdictions set no ceiling at all. Sortable by stage, with per-element citations, effective dates, and a downloadable dataset.</p>
+          <a class="more stretch" href="state-eviction-timeframes/">Explore the report</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img fit" style="--img-pad: 18px;">
+            <img src="images/research&amp;news/2026_KPiTH.png" alt="Report" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2026</span>
+          <h3>Keeping People in Their Homes: The Impact of Emergency Rental Assistance on Evictions</h3>
+          <p class="news-by">Kasey Zapatka, Timothy Thomas, Pia Deshpande, HC Moore, et al.</p>
+          <p>Measures how federal Emergency Rental Assistance affected evictions during COVID-19. Funded by the U.S. Department of Housing and Urban Development (HUD).</p>
+          <a class="more stretch" href="https://evictionresearch.net/hud-era/" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/2025_BAHPRM.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2025</span>
+          <h3>Bay Area Housing Precarity Risk Model</h3>
+          <p class="news-by">Timothy Thomas, Aaron Culich, Samantha Dolgoff, David Driskell</p>
+          <p>Interactive mapping tool visualizing neighborhoods at highest risk of eviction and economic displacement in the Bay Area.</p>
+          <a class="more stretch" href="https://evictionresearch.net/hprm/bay/" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="articles">
+          <div class="news-img fit" style="--img-pad: 18px;">
+            <img src="images/research&amp;news/2025_WLBtA.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Article · 2025</span>
+          <h3>What Lies Behind the Answers: Applying Machine Learning to Understand Tenants' Reaction to Eviction</h3>
+          <p class="news-by">Cheng Ren, Timothy Thomas, Xin Chen, Leyi Zhou</p>
+          <p>Uses Large Language Models to extract and understand the reasons for eviction based on tenant testimonies.</p>
+          <a class="more stretch" href="https://ideas.repec.org/p/osf/osfxxx/uscxh_v1.html" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="articles">
+          <div class="news-img fit" style="--img-pad: 8px;">
+            <img src="images/research&amp;news/2025_DoHIaIPVRAUST.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Article · 2025</span>
+          <h3>Domains of Housing Instability and Intimate Partner Violence Risk Among U.S. Tenants</h3>
+          <p class="news-by">Anairany Zapata, Leila G. Wood, Annalynn M. Galvin, Timothy A. Thomas, et al.</p>
+          <p>Finds housing instability may be a key risk factor rather than consequence of abuse.</p>
+          <a class="more stretch" href="https://www.mdpi.com/1660-4601/22/8/1212" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/urbandisplaceproject_image.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2025</span>
+          <h3>The Housing Precarity Risk Model: Forecasting Eviction Risk Post-Pandemic</h3>
+          <p class="news-by">Timothy A. Thomas, Alex Ramiller, Daniel Campbell, Brooks Jessup, et al.</p>
+          <p>Shows a conservative estimate of which communities are at risk of post-pandemic eviction, displacement, and long-term poverty.</p>
+          <a class="more stretch" href="https://www.evictionresearch.net/hprm" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/2025_RIM.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2025</span>
+          <h3>Rooted In Marin: Strategies for Anti-Displacement</h3>
+          <p class="news-by">Community Planning Collaborative, Timothy Thomas</p>
+          <p>Examines Marin County's housing crisis and recommends policies to prevent displacement.</p>
+          <a class="more stretch" href="https://www.rootedinmarin.org" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="news">
+          <div class="news-img news-video">
+            <iframe src="https://player.vimeo.com/video/1061006434" title="Evicting the American Dream — Trailer" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+          <span class="kicker">News · 2025</span>
+          <h3>Evicting the American Dream</h3>
+          <p class="news-by">David Barnhart, Counter Stories Productions</p>
+          <p>Film examining the structural causes and possible prevention of housing insecurity and homelessness.</p>
+          <a class="more stretch" href="https://www.amazon.com/Evicting-American-Dream-David-Barnhart/dp/B0FSKZFKDT" target="_blank" rel="noopener noreferrer" aria-label="Watch the documentary Evicting the American Dream on Amazon">Watch Here</a>
+        </article>
+        <article class="card news-card" data-kind="articles">
+          <div class="news-img fit" style="--img-pad: 0px;">
+            <img src="images/research&amp;news/2025_ETLTUGAIoOTF.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Article · 2025</span>
+          <h3>Evaluating tenant-landlord tensions using generative AI on online tenant forums</h3>
+          <p class="news-by">Xin Chen, Cheng Ren, Timothy A. Thomas</p>
+          <p>Uses Reddit forums and generative AI to identify tenant-landlord conflicts, finding concerns over fees, utilities, and policy changes.</p>
+          <a class="more stretch" href="https://link.springer.com/article/10.1007/s42001-025-00378-8" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img fit" style="--img-pad: 2px;">
+            <img src="images/research&amp;news/2024_WSEF.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2024</span>
+          <h3>Washington State Eviction Filings</h3>
+          <p class="news-by">Timothy Thomas, Mia Schwinghammer</p>
+          <p>Eviction filings in Washington State, by county.</p>
+          <a class="more stretch" href="https://evictionresearch.net/washington" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="articles">
+          <div class="news-img fit" style="--img-pad: 0px;">
+            <img src="images/research&amp;news/2024_TaNEDCSUNLP.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Article · 2024</span>
+          <h3>Toward a National Eviction Data Collection Strategy Using Natural Language Processing</h3>
+          <p class="news-by">Timothy Thomas, Alex Ramiller, Cheng Ren, Ott Toomet</p>
+          <p>A natural language processing and demographic-estimation pipeline that turned 111,740 Washington eviction court records into research-ready data, with steps for applying it to other states' records.</p>
+          <a class="more stretch" href="cityscape-2024.html">Read summary</a>
+          <a class="news-extra" href="https://evictionresearch.net/assets/papers/thomas_ramiller_ren_toomet_2024_cityscape_26-1.pdf" target="_blank" rel="noopener noreferrer">Full PDF (Cityscape · HUD PD&amp;R)</a>
+        </article>
+        <article class="card news-card" data-kind="articles">
+          <div class="news-img fit" style="--img-pad: 0px;">
+            <img src="images/research&amp;news/2024_WTBW.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Article · 2024</span>
+          <h3>Will there be water? Climate change, housing needs, and future water demand in California</h3>
+          <p class="news-by">Tamara S. Wilson, Paul C. Selmants, Ryan M. Boynton, Timothy Thomas, et al.</p>
+          <p>Finds climate change and agriculture will be the primary drivers of groundwater scarcity in California's Central Coast through 2060.</p>
+          <a class="more stretch" href="https://doi.org/10.1016/j.jenvman.2024.122256" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/2024_OEF.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2024</span>
+          <h3>Oregon Eviction Filings</h3>
+          <p class="news-by">Timothy Thomas, Hannah Moore</p>
+          <p>Eviction filings in Oregon, by county.</p>
+          <a class="more stretch" href="https://evictionresearch.net/oregon/" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/2024_RDiOSEF.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2024</span>
+          <h3>Racial Disparities in Oregon State Eviction Filings: Quarter 1, 2024 Report</h3>
+          <p class="news-by">Timothy Thomas, Hannah Moore, Natalie Cholula</p>
+          <p>Finds Oregon eviction filings at a historic high and racial disparities at the widest recorded, with Black and Latinx renters most affected.</p>
+          <a class="more stretch" href="https://evictionresearch.net/oregon/reports/Oregon_Racial_Disparities_Report_2024_q1.pdf" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="articles">
+          <div class="news-img fit" style="--img-pad: 5px;">
+            <img src="images/research&amp;news/2024_THaD.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Article · 2024</span>
+          <h3>Targeted, Harassed, and Displaced: The Role of Discrimination in Oregon Evictions</h3>
+          <p class="news-by">Alex Farrington, Natalie J. Cholula, Lisa Bates</p>
+          <p>A conversation with marginalized Oregon tenants about their experiences of unfair, malicious, or prejudicial treatment during the eviction process.</p>
+          <a class="more stretch" href="https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?article=1387&amp;context=usp_fac" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="articles">
+          <div class="news-img">
+            <img src="images/research&amp;news/neighborhood_gentrification.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Article · 2023</span>
+          <h3>Neighborhood gentrification, displacement, and severe maternal morbidity in California</h3>
+          <p class="news-by">Xing Gao, Timothy Thomas, Rachel Morello-Frosch, Amani M. Allen, et al.</p>
+          <p>Assesses the association between measures of gentrification and severe maternal morbidity.</p>
+          <a class="more stretch" href="https://doi.org/10.1016/j.socscimed.2023.116196" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/children_nat'l_academies.jpg.html.jpeg" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2023</span>
+          <h3>Eviction for Children During the Pandemic</h3>
+          <p class="news-by">Timothy A. Thomas, Amit Cohen, Julia Greenberg</p>
+          <p>A contribution to a National Academies of Sciences, Engineering, and Medicine report on how COVID-19 affected children and families, including housing instability.</p>
+          <a class="more stretch" href="https://www.nationalacademies.org/read/26809/chapter/1" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/sandiego_anti_disp.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2023</span>
+          <h3>San Diego Anti-Displacement Study Existing Conditions Report</h3>
+          <p class="news-by">Julia Greenberg, Timothy Thomas, Paul La Farga, Farzad Mashhood</p>
+          <p>Estimates displacement risk in neighborhoods across San Diego.</p>
+          <a class="more stretch" href="https://urban-displacement.github.io/edr-sandag/index.html#index" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="news">
+          <div class="news-img">
+            <img src="images/research&amp;news/flood_of_evictions.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">News · 2022</span>
+          <h3>'Flood of evictions' looms in Los Angeles as pandemic tenant protections expire</h3>
+          <p class="news-by">Danielle Kaye</p>
+          <p>As pandemic-era tenant protections expire in Los Angeles, many low-income renters who have fallen behind on rent face a looming surge of evictions amid rising housing costs and insufficient aid.</p>
+          <a class="more stretch" href="https://www.npr.org/2022/12/03/1140078409/flood-of-evictions-looms-in-los-angeles-as-pandemic-tenant-protections-expire" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/urban_disp_saltlake.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2022</span>
+          <h3>Urban Displacement Project’s Salt Lake City Displacement Data Analysis</h3>
+          <p class="news-by">Timothy Thomas, Julia Greenberg</p>
+          <p>Estimates displacement risk in neighborhoods across Salt Lake City.</p>
+          <a class="more stretch" href="https://urban-displacement.github.io/edr-ut/slc_edr_report/#index" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/looming.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2022</span>
+          <h3>Rental Eviction and the COVID-19 Pandemic: Averting a Looming Crisis</h3>
+          <p class="news-by">National Academies of Sciences, Engineering, and Medicine</p>
+          <p>Methods to reduce rental housing instability and evictions from the National Academies of Sciences, Engineering, and Medicine.</p>
+          <a class="more stretch" href="https://www.nationalacademies.org/read/26106/chapter/1" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/minnesota.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2022</span>
+          <h3>Minnesota Eviction Filings</h3>
+          <p class="news-by">Julia Greenberg, Ashley Santos, Hannah Moore, Timothy A. Thomas et al.</p>
+          <p>Eviction filings in Minnesota.</p>
+          <a class="more stretch" href="https://evictionresearch.net/minnesota/" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/indiana.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2022</span>
+          <h3>Indiana Eviction Filings</h3>
+          <p class="news-by">Ian Castro, Julia Greenberg, Hannah Moore, Timothy A. Thomas et al.</p>
+          <p>Eviction filings in Indiana.</p>
+          <a class="more stretch" href="https://evictionresearch.net/indiana/" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="news">
+          <div class="news-img">
+            <img src="images/research&amp;news/wfyi_article.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">News · 2022</span>
+          <h3>Indiana had one of the highest eviction rates in the country before and during the pandemic</h3>
+          <p class="news-by">Benjamin Thorp</p>
+          <p>Indiana had persistently high eviction rates before and during the pandemic, with filings close to historic levels despite federal moratoriums and falling hardest on Black and low-income communities.</p>
+          <a class="more stretch" href="https://www.wfyi.org/news/articles/indiana-had-one-of-the-highest-eviction-rates-in-the-country-before-and-during-the-pandemic-accordi" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/dayton.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2022</span>
+          <h3>Dayton, Ohio Eviction Filings</h3>
+          <p class="news-by">Timothy Thomas, Hannah Moore, Amit Cohen, Julia Greenberg</p>
+          <p>Eviction filings in Dayton, Ohio, by census tract.</p>
+          <a class="more stretch" href="https://evictionresearch.net/ohio/dayton" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/delaware.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2022</span>
+          <h3>Delaware Eviction Filings</h3>
+          <p class="news-by">Xin Chen, Julia Greenberg, Hannah Moore, Amit Cohen, Timothy A. Thomas</p>
+          <p>Eviction filings in Delaware, by census tract.</p>
+          <a class="more stretch" href="https://evictionresearch.net/delaware/" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="news">
+          <div class="news-img">
+            <img src="images/research&amp;news/kqed_soldout.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">News · 2021</span>
+          <h3>Facing Eviction with KQED's "SOLD OUT" Podcast</h3>
+          <p class="news-by">Erin Baldassari, Molly Solomon</p>
+          <p>An episode of KQED's "SOLD OUT" podcast about facing eviction.</p>
+          <a class="more stretch" href="https://www.youtube.com/watch?v=NIwODvf3NkQ" target="_blank" rel="noopener noreferrer">Watch Here</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/US_evic_filings2020.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2021</span>
+          <h3>U.S. Eviction Filing Patterns in 2020</h3>
+          <p class="news-by">Peter Hepburn, Renee Louis, Joe Fish, Timothy A. Thomas, et al.</p>
+          <p>Analyzes U.S. eviction court records during 2020 to show that pandemic-era eviction moratoria significantly reduced filings, but that filings rebounded when protections lapsed, disproportionately affecting Black and female renters.</p>
+          <a class="more stretch" href="https://journals.sagepub.com/doi/full/10.1177/23780231211009983" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="news">
+          <div class="news-img">
+            <img src="images/research&amp;news/washington_news.PNG" alt="" loading="lazy">
+          </div>
+          <span class="kicker">News · 2020</span>
+          <h3>Uneven Evictions: Who gets evicted in Washington?</h3>
+          <p class="news-by">Kim Eckart</p>
+          <p>Summarizes a study showing that women and Black and Latinx renters in Washington State face eviction at higher rates than other renters.</p>
+          <a class="more stretch" href="https://magazine.washington.edu/feature/uneven-evictions/" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/urban_disp_replication_proj.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2020</span>
+          <h3>The Urban Displacement Replication Project</h3>
+          <p class="news-by">Tim Thomas, Carson Hartmann, Anna Driscoll, Karen Chapple, et al.</p>
+          <p>A standard, replicable method for classifying gentrification, displacement, and exclusion in U.S. cities, using housing costs, demographics, and market pressure.</p>
+          <a class="more stretch" href="https://www.urbandisplacement.org/wp-content/uploads/2021/07/udp_replication_project_methodology_10.16.2020-converted.pdf" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/sensitive.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2020</span>
+          <h3>Sensitive Communities in California: Mapping Vulnerability and Displacement Pressure</h3>
+          <p class="news-by">Anna Cash, Timothy A. Thomas, Carson Hartman, Karen Chapple</p>
+          <p>Mapping tool identifying sensitive communities in California through a combination of social vulnerability (low-income, people of color, rent burden) and market pressures (rising rent and rent gaps) to spotlight areas at risk of displacement. It finds roughly 27% of census tracts are sensitive, concentrated in communities of color and renter-heavy neighborhoods.</p>
+          <a class="more stretch" href="https://www.urbandisplacement.org/blog/sensitive-communities-in-california-mapping-vulnerability-and-displacement-pressure/" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/baltimore.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2020</span>
+          <h3>Baltimore Eviction Risk Map</h3>
+          <p class="news-by">Tim Thomas, Ian Kennedy, Alex Ramiller, Ott Toomet et al.</p>
+          <p>Map of Baltimore, Maryland eviction risk by census tract.</p>
+          <a class="more stretch" href="https://evictionresearch.net/maryland/maps/baltimore.html" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="reports">
+          <div class="news-img">
+            <img src="images/research&amp;news/UW_evictions_proj.PNG" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Report · 2019</span>
+          <h3>The State of Evictions: Results from the University of Washington Evictions Project</h3>
+          <p class="news-by">Timothy Thomas, Ott Toomet, Ian Kennedy, Alex Ramiller</p>
+          <p>Finds Washington evictions were widespread and racially unequal before the pandemic, Black renters and women disproportionately affected amid rising rents and declining affordable housing.</p>
+          <a class="more stretch" href="https://evictionresearch.net/washington/report/State_of_Evictions_2020/" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="articles">
+          <div class="news-img">
+            <img src="images/research&amp;news/social_control.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Article · 2018</span>
+          <h3>Formal Social Control in Changing Neighborhoods: Racial Implications of Neighborhood Context on Reactive Policing</h3>
+          <p class="news-by">Charles C. Lanfear, Lindsey R. Beach, Timothy Thomas</p>
+          <p>Examines how neighborhood change and race shape police responses to incidents.</p>
+          <a class="more stretch" href="https://journals.sagepub.com/doi/pdf/10.1111/cico.12346" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
+        <article class="card news-card" data-kind="articles">
+          <div class="news-img">
+            <img src="images/research&amp;news/rwanda_mobile.png" alt="" loading="lazy">
+          </div>
+          <span class="kicker">Article · 2015</span>
+          <h3>Measures of Human Mobility Using Mobile Phone Records Enhanced with GIS Data</h3>
+          <p class="news-by">Nathalie E. Williams, Timothy Thomas, Matthew Dunbar, Nathan Eagle, et al.</p>
+          <p>Combines mobile phone records with GIS data to measure human mobility.</p>
+          <a class="more stretch" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0133630" target="_blank" rel="noopener noreferrer">Read More</a>
+        </article>
       </div>
     </section>
 
-    <!-- ======= Projects (v5b wrapper) ======= -->
-    <section id="projects" class="v5b-section projects" style="padding-top: 32px;">
-      <div class="v5b-page">
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100" role="toolbar" aria-label="Filter posts by type">
-            <li data-filter="*" class="filter-active" role="button" tabindex="0" aria-pressed="true">All</li>
-            <li data-filter=".filter-reports" role="button" tabindex="0" aria-pressed="false">Reports</li>
-            <li data-filter=".filter-articles" role="button" tabindex="0" aria-pressed="false">Articles</li>
-            <li data-filter=".filter-news" role="button" tabindex="0" aria-pressed="false">News</li>
-          </ul><!-- End Portfolio Filters -->
-
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-            <!-- Post Item Format -->
-
-            <!-- All ERN News listed in this spreadhseet (as of 03/24/2026): https://docs.google.com/spreadsheets/d/1c6pdH-PVephpqMhD48eim6uvSuCkgYsYLGd6_L3fUtw/edit?usp=sharing-->
-
-            <!-- #itemEDRN · Washington joins EDRN (2026-07)
-                 Image is shared with #item "Toward a National Eviction Data Collection Strategy"
-                 (2024_TaNEDCSUNLP.png): the NLP pipeline it depicts is the method being scaled
-                 for Washington, and the alt text says so. Swap if a dedicated EDRN/HFC graphic
-                 becomes available. -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-news recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Washington Joins the Eviction Data Response Network</h3>
-                </div>
-                <div class="post-img white-border position-relative overflow-hidden" style="--img-padding: 18px;">
-                  <img src="images/research&news/2024_TaNEDCSUNLP.png" class="img-fluid" alt="ERN's NLP data-collection pipeline underpinning the Washington statewide eviction-data effort">
-                  <span class="post-date">2026</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Eviction Research Network, <br>UW Housing Futures Center</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">News</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Washington has been selected for New America's Eviction Data Response Network (EDRN) 2026&ndash;2028 cohort. ERN is partnering with the University of Washington's Housing Futures Center to build comprehensive, statewide eviction data capacity across Washington's 39-county court system &mdash; scaling the address-level data collection behind ERN's <em>Cityscape</em> study toward at least 80% of the state's renter population.</p>
-                  <hr>
-                  <a href="https://www.newamerica.org/insights/state-partners-join-eviction-data-response-network/" class="readmore stretched-link" target="_blank" rel="noopener noreferrer" aria-label="Read New America's announcement of the EDRN 2026 state partners"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item0 · State Eviction Timeframes (2026-07) -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">State Eviction Timeframes: How Fast Each State's Eviction Clock Runs</h3>
-                </div>
-                <div class="post-img white-border position-relative overflow-hidden" style="--img-padding: 18px;">
-                  <img src="images/research&news/2026_SET.png" class="img-fluid" alt="Chart: the fastest lawful eviction runs 5 to 56 days depending on the state">
-                  <span class="post-date">2026</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Eviction Research Network</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Statutory eviction clocks for all 50 states and D.C., rebuilt element-by-element from each state's current statutes and court rules and verified against primary law. The fastest lawful nonpayment eviction runs 5 to 56 days depending on the state — and 34 jurisdictions set no ceiling at all. Sortable by stage, with per-element citations, effective dates, and a downloadable dataset.</p>
-                  <hr>
-                  <a href="state-eviction-timeframes/" class="readmore stretched-link"><span>Explore the report</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item1 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Keeping People in Their Homes: The Impact of Emergency Rental Assistance on Evictions</h3>
-                </div>
-                <div class="post-img white-border position-relative overflow-hidden" style="--img-padding: 18px;">
-                  <img src="images/research&news/2026_KPiTH.png" class="img-fluid" alt="Report">
-                  <span class="post-date">2026</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Kasey Zapatka, <br> Timothy Thomas, <br> Pia Deshpande, <br> HC Moore, et al.</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Analyzes the efficacy of federal government eviction assistance during Covid-19. HUD (U.S. Department of Housing and Urban Development) funded. </p>
-                  <hr>
-                  <a href="https://evictionresearch.net/hud-era/" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item2 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Bay Area Housing Precarity Risk Model</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/2025_BAHPRM.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2025</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Timothy Thomas, <br>Aaron Culich, <br>Samantha Dolgoff, <br>David Driskell</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Interactive mapping tool visualizing neighborhoods at highest risk of eviction and economic displacement in the Bay Area.</p>
-                  <hr>
-                  <a href="https://evictionresearch.net/hprm/bay/" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-            
-            <!-- #item3 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-articles recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">What Lies Behind the Answers: Applying Machine Learning to Understand Tenants' Reaction to Eviction</h3>
-                </div>
-                <div class="post-img white-border position-relative overflow-hidden" style="--img-padding: 18px;">
-                  <img src="images/research&news/2025_WLBtA.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2025</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Cheng Ren, <br> Timothy Thomas, <br> Xin Chen, <br> Leyi Zhou</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Article</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Uses Large Language Models to extract and understand the reasons for eviction based on tennant testimonies.</p>
-                  <hr>
-                  <a href="https://ideas.repec.org/p/osf/osfxxx/uscxh_v1.html" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item4 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-articles recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Domains of Housing Instability and Intimate Partner Violence Risk Among U.S. Tenants</h3>
-                </div>
-                <div class="post-img white-border position-relative overflow-hidden" style="--img-padding: 8px;">
-                  <img src="images/research&news/2025_DoHIaIPVRAUST.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2025</span> <!-- Jul 2025 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Anairany Zapata, <br> Leila G. Wood, <br> Annalynn M. Galvin, <br> Timothy A. Thomas, et al.</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Article</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Finds housing instability may be a key risk factor rather than consequence of abuse. </p>
-                  <hr>
-                  <a href="https://www.mdpi.com/1660-4601/22/8/1212" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item24 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">The Housing Precarity Risk Model: Forecasting Eviction Risk Post-Pandemic</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/urbandisplaceproject_image.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2025</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Timothy A. Thomas, <br>Alex Ramiller, <br>Daniel Campbell, <br>Brooks Jessup, et al.</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Shows a conservative estimate of which communities are at risk of post-pandemic eviction, displacement, and long-term poverty.</p>
-                  <hr>
-                  <a href="https://www.evictionresearch.net/hprm" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item5 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Rooted In Marin: Strategies for Anti-Displacement</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/2025_RIM.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2025</span> <!-- May 2025 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2"> Community Planning Collaborative,<br> Timothy Thomas </span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Examines Marin County's housing crisis and recommends policies to prevent displacement and preserve displacement.</p>
-                  <hr>
-                  <a href="https://www.rootedinmarin.org" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item6 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-news recent-blog-posts">
-              <div class="post-item position-relative h-100 video-link-card">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Evicting the American Dream</h3>
-                </div>
-                <div class="post-img video-overlay video-with-border">
-                  <div class="ratio ratio-16x9">
-                    <iframe
-                      src="https://player.vimeo.com/video/1061006434"
-                      title="Evicting the American Dream — Trailer"
-                      frameborder="0"
-                      allow="autoplay; fullscreen; picture-in-picture"
-                      allowfullscreen
-                      loading="lazy">
-                    </iframe>
-                  </div>
-                  <span class="post-date">2025</span> <!-- Mar 2025 -->
-                  <div class="video-click-overlay"></div>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">David Barnhart, <br>Counter Stories Productions</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">News</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Film examining the structural causes and possible prevention of housing insecurity and homelessness.</p>
-                  <hr>
-                  <a href="https://www.amazon.com/Evicting-American-Dream-David-Barnhart/dp/B0FSKZFKDT" class="readmore" target="_blank" rel="noopener noreferrer" aria-label="Watch the documentary Evicting the American Dream on Amazon"><span>Watch Here</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item7 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-articles recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Evaluating tenant-landlord tensions using generative AI on online tenant forums</h3>
-                </div>
-                <div class="post-img white-border position-relative overflow-hidden" style="--img-padding: 0px;">
-                  <img src="images/research&news/2025_ETLTUGAIoOTF.png" class="img-fluid" alt="" aria-hidden="true"> <!-- Need to add a picture-->
-                  <span class="post-date">2025</span> <!-- Mar 2025 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2"> Xin Chen, <br>Cheng Ren,<br> Timothy A. Thomas </span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Article</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Uses Reddit forums and generatuve AI to identify tennant-landlord conflicts, finding concerns over fees, utilities, and policy changes.</p>
-                  <hr>
-                  <a href="https://link.springer.com/article/10.1007/s42001-025-00378-8" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item8 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Washington State Eviction Filings</h3>
-                </div>
-                <div class="post-img white-border position-relative overflow-hidden" style="--img-padding: 2px;">
-                  <img src="images/research&news/2024_WSEF.png" class="img-fluid" alt="" aria-hidden="true" style="border: #000000 2px outset">
-                  <span class="post-date">2024</span> <!-- Dec 2024 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Timothy Thomas, <br>Mia Schwinghammer</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Analysis of Washington state evictions by county.</p>
-                  <hr>
-                  <a href="https://evictionresearch.net/washington" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item9 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-articles recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Toward a National Eviction Data Collection Strategy Using Natural Language Processing</h3>
-                </div>
-                <div class="post-img white-border position-relative overflow-hidden" style="--img-padding: 0px;">
-                  <img src="images/research&news/2024_TaNEDCSUNLP.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2024</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Timothy Thomas, <br> Alex Ramiller, <br> Cheng Ren, <br> Ott Toomet </span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Article</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>The ERN baseline for working with raw court records: an NLP + demographic-estimation pipeline that turned 111,740 Washington eviction filings into research-ready data. Cited site-wide as the reference methodology for eviction-data collection.</p>
-                  <hr>
-                  <a href="cityscape-2024.html" class="readmore stretched-link"><span>Read summary</span><i class="bi bi-arrow-right"></i></a>
-                  <a href="https://evictionresearch.net/assets/papers/thomas_ramiller_ren_toomet_2024_cityscape_26-1.pdf" class="small text-muted mt-2" target="_blank" rel="noopener noreferrer" style="position: relative; z-index: 2;"><i class="bi bi-file-earmark-pdf"></i> Full PDF (Cityscape · HUD PD&amp;R)</a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item10 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-articles recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Will there be water? Climate change, housing needs, and future water demand in California</h3>
-                </div>
-                <div class="post-img white-border position-relative overflow-hidden" style="--img-padding: 0px;">
-                  <img src="images/research&news/2024_WTBW.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2024</span> <!-- Oct 2024 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Tamara S. Wilson, <br>Paul C. Selmants, <br>Ryan M. Boynton, <br>Timothy Thomas, et al.</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Article</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Find climate change and agriculture will be the primary drivers of groundwater scarcity in California's Central Coast through 2060.</p>
-                  <hr>
-                  <a href="https://doi.org/10.1016/j.jenvman.2024.122256" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-            
-            <!-- #item11 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100"> 
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Oregon Eviction Filings</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/2024_OEF.png" class="img-fluid" alt="" aria-hidden="true"> <!-- Need to add a picture-->
-                  <span class="post-date">2024</span> <!-- Jul 2024 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Timothy Thomas, <br> Hannah Moore</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Analysis of Oregon state evictions by county. </p>
-                  <hr>
-                  <a href="https://evictionresearch.net/oregon/" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item10 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100"> 
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Racial Disparities in Oregon State Eviction Filings: Quarter 1, 2024 Report</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/2024_RDiOSEF.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2024</span> <!-- May 2024 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Timothy Thomas, <br> Hannah Moore, <br> Natalie Cholula </span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Finds eviction filings in Oregon at historic high and racial disparities are the widest recorded, disproportionately affecting Black and Latinx renters. </p>
-                  <hr>
-                  <a href="https://evictionresearch.net/oregon/reports/Oregon_Racial_Disparities_Report_2024_q1.pdf" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item12-->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-articles recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Targeted, Harassed, and Displaced: The Role of Discrimination in Oregon Evictions</h3>
-                </div>
-                <div class="post-img white-border position-relative overflow-hidden" style="--img-padding: 5px;">
-                  <img src="images/research&news/2024_THaD.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2024</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                   <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Alex Farrington, <br> Natalie J. Cholula, <br> Lisa Bates </span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Article</span> <!-- Is this peer reviewed? -->
-                    </div>
-                  </div>
-                  <br>
-                  <p>A conversation with marginalized Oregon tenants about their experiences of unfair, malicious, or prejudicial treatment during the eviction process. </p>
-                  <hr>
-                  <a href="https://pdxscholar.library.pdx.edu/cgi/viewcontent.cgi?article=1387&context=usp_fac" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item13: CONTINUE HERE FOR IMGS  -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-articles recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Neighborhood gentrification, displacement, and severe maternal morbidity in California</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/neighborhood_gentrification.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2023</span> <!-- Oct 2023 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                   <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Xing Gao, <br>Timothy Thomas, <br>Rachel Morello-Frosch, <br>Amani M. Allen, et al.</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Article</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Assess the association between various measures of genrification and severe maternal morbidity.</p>
-                  <hr>
-                  <a href="https://doi.org/10.1016/j.socscimed.2023.116196" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item14 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Eviction for Children During the Pandemic</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/children_nat'l_academies.jpg.html.jpeg" class="img-fluid" alt="" aria-hidden="true" style="border: #000000 2px outset">
-                  <span class="post-date">2023</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Timothy A. Thomas, <br>Amit Cohen, <br>Julia Greenberg </span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Contribution to an advisory report by the National Academies of Sciences, Engineering, Medicine addressing the multi-faceted impact of COVID-19 on children and families, housing precarity being a significant risk factor.</p>
-                  <hr>
-                  <a href="https://www.nationalacademies.org/read/26809/chapter/1" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item15 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">San Diego Anti-Displacement Study Existing Conditions Report</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/sandiego_anti_disp.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2023</span> <!-- Jun 2023-->
-                </div>
-                <div class="post-content d-flex flex-column">
-                   <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Julia Greenberg, <br>Timothy Thomas, <br>Paul La Farga, <br>Farzad Mashhood</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>An application of modeling to understand degree of displacement risk in neighborhoods throughout San Diego.</p>
-                  <hr>
-                  <a href="https://urban-displacement.github.io/edr-sandag/index.html#index" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item16 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-news recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">'Flood of evictions' looms in Los Angeles as pandemic tenant protections expire</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/flood_of_evictions.png" class="img-fluid" alt="" aria-hidden="true" style="border: #F9322B 2px outset">
-                  <span class="post-date">2022</span> <!-- Dec 2022 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Danielle Kaye</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">News</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>As pandemic-era tenant protections expire in Los Angeles, many low-income renters fallen behind on rent face a looming surge of evictions amid rising housing costs and insufficient aid.</p>
-                  <hr>
-                  <a href="https://www.npr.org/2022/12/03/1140078409/flood-of-evictions-looms-in-los-angeles-as-pandemic-tenant-protections-expire" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div> 
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item17 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Urban Displacement Project’s Salt Lake City Displacement Data Analysis</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/urban_disp_saltlake.png" class="img-fluid" alt="" aria-hidden="true" style="border: #F9322B 2px outset"> <!-- Need to add a picture-->
-                  <span class="post-date">2022</span> <!-- Jul 2022 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Timothy Thomas, <br>Julia Greenberg</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Modeling application to understand degree of displacement risk in neighborhoods throughout Salt Lake City.</p>
-                  <hr>
-                  <a href="https://urban-displacement.github.io/edr-ut/slc_edr_report/#index" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div> 
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item18 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Rental Eviction and the COVID-19 Pandemic: Averting a Looming Crisis</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/looming.png" class="img-fluid" alt="" aria-hidden="true" style="border: #F9322B 2px outset"> <!-- Need to add a picture-->
-                  <span class="post-date">2022</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2"> National Academies of Sciences, Engineering, and Medicine </span> <!-- Who to list as the authors -->
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Methods to reduce rental housing instability and evictions from the National Academies of Science, Engineering, and Medicine.</p>
-                  <hr>
-                  <a href="https://www.nationalacademies.org/read/26106/chapter/1" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div> 
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item19 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Minnesota Eviction Filings</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/minnesota.png" class="img-fluid" alt="" aria-hidden="true" style="border: #F9322B 2px outset"> <!-- Need to add a picture-->
-                  <span class="post-date">2022</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2"> Julia Greenberg, <br>Ashley Santos, <br>Hannah Moore, <br>Timothy A. Thomas et al. </span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Analysis of Minnesota state evictions.</p>
-                  <hr>
-                  <a href="https://evictionresearch.net/minnesota/" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div> 
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item20 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Indiana Eviction Filings</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/indiana.png" class="img-fluid" alt="" aria-hidden="true" style="border: #F9322B 2px outset"> <!-- Need to add a picture-->
-                  <span class="post-date">2022</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2"> Ian Castro, <br> Julia Greenberg, <br>Hannah Moore, <br>Timothy A. Thomas et al. </span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Analysis of Indiana state evictions.</p>
-                  <hr>
-                  <a href="https://evictionresearch.net/indiana/" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div> 
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item21 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-news recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Indiana had one of the highest eviction rates in the country before and during the pandemic</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/wfyi_article.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2022</span> <!-- Oct 2022 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Benjamin Thorp</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">News</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Indiana had persistently high eviction rates before and during the pandemic, filings remaining close to historic levels despite federal moratoriums; disproportionately impacting Black and low-income communities.</p>
-                  <hr>
-                  <a href="https://www.wfyi.org/news/articles/indiana-had-one-of-the-highest-eviction-rates-in-the-country-before-and-during-the-pandemic-accordi" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item22 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Dayton, Ohio Eviction Filings</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/dayton.png" class="img-fluid" alt="" aria-hidden="true" style="border: #F9322B 2px outset">
-                  <span class="post-date">2022</span> <!-- Jul 2022 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Timothy Thomas, <br>Hannah Moore, <br>Amit Cohen, <br>Julia Greenberg</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Analysis of Dayton, Ohio evictions by census tract. </p>
-                  <hr>
-                  <a href="https://evictionresearch.net/ohio/dayton" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div> 
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item23 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Delaware Eviction Filings</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/delaware.png" class="img-fluid" alt="" aria-hidden="true" style="border: #F9322B 2px outset">
-                  <span class="post-date">2022</span> <!-- Jul 2022 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Xin Chen, <br>Julia Greenberg, <br>Hannah Moore, <br>Amit Cohen, <br> Timothy A. Thomas</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Analysis of Delaware state evictions by census tract. </p>
-                  <hr>
-                  <a href="https://evictionresearch.net/delaware/" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div> 
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item24 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-news recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Facing Eviction with KQED's "SOLD OUT" Podcast</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/kqed_soldout.png" class="img-fluid" alt="" aria-hidden="true" style="border: #F9322B 2px outset">
-                  <span class="post-date">2021</span> <!-- Nov 2021 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Erin Baldassari, <br>Molly Solomon</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">News</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>The Housing Precarity Risk Model shows a conservative estimate of which communities are at risk of post-pandemic eviction, displacement, and long-term poverty.</p>
-                  <hr>
-                  <a href="https://www.youtube.com/watch?v=NIwODvf3NkQ" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Watch Here</span><i class="bi bi-arrow-right"></i></a>
-                </div> 
-              </div>
-            </div><!-- End Post Item -->
-
-
-
-            <!-- #item26 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">U.S. Eviction Filing Patterns in 2020</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/US_evic_filings2020.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2021</span> <!-- Apr 2021 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Peter Hepburn, <br>Renee Louis, <br>Joe Fish, <br>Timothy A. Thomas, et al.</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Analyzes U.S. eviction court records during 2020 to show that pandemic-era eviction moratoria significantly reduced filings, but that filings rebounded when protections lapsed, disproportionately affecting Black and female renters.</p>
-                  <hr>
-                  <a href="https://journals.sagepub.com/doi/full/10.1177/23780231211009983" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item27 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-news recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Uneven Evictions: Who gets evicted in Washington?</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/washington_news.PNG" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2020</span> <!-- Jun 2020 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Kim Eckart</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">News</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Summarizes a study showing eviction patterns in Washington State are highly unequal: women, Black, and Latinx renters facing disproportionately high eviction rates shaped by broader racial and economic inequalities.</p>
-                  <hr>
-                  <a href="https://magazine.washington.edu/feature/uneven-evictions/" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item28 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">The Urban Displacement Replication Project</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/urban_disp_replication_proj.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2020</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Tim Thomas, <br>Carson Hartmann, <br>Anna Driscoll, <br>Karen Chapple, et al.</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Presents a standardized methodolgy for analyzing urban displacement patterns, gentrification, and exclusion across U.S. cities, designed to be replicable. Incorperates more nuanced classification system and risk factors (such as housing costs, demographics, and market pressures).</p>
-                  <hr>
-                  <a href="https://www.urbandisplacement.org/wp-content/uploads/2021/07/udp_replication_project_methodology_10.16.2020-converted.pdf" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item29 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Sensitive Communities in California: Mapping Vulnerability and Displacement Pressure</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/sensitive.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2020</span> <!-- Jan 2020 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Anna Cash, <br>Timothy A. Thomas, <br>Carson Hartman, <br>Karen Chapple </span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Mapping tool identifing sensitive communities in California through a combination of social vulnerability (low-income, people of color, rent burden) and market pressures (rising rent and rent gaps) to spotlight areas at risk of displacesment. It finds roughly 27% of census tracts are sensitive, concentrated in communities of color and renter-heavy neighborhoods. </p>
-                  <hr>
-                  <a href="https://www.urbandisplacement.org/blog/sensitive-communities-in-california-mapping-vulnerability-and-displacement-pressure/" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item30 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Baltimore Eviction Risk Map</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/baltimore.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2020</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Tim Thomas, <br>Ian Kennedy, <br>Alex Ramiller, <br>Ott Toomet et al.</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Map of Baltimore, Maryland eviction risk by census tract.</p>
-                  <hr>
-                  <a href="https://evictionresearch.net/maryland/maps/baltimore.html" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-            <!-- #item31 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-reports recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">The State of Evictions: Results from the University of Washington Evictions Project</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/UW_evictions_proj.PNG" class="img-fluid" alt="" aria-hidden="true" style="border: #000000 2px outset">
-                  <span class="post-date">2019</span>
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Timothy Thomas, <br>Ott Toomet, <br>Ian Kennedy, <br>Alex Ramiller</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Report</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Finds Washington evictions were widespread and racially unequal before the pandemic, Black renters and women disproportionately affected amid rising rents and declining affordable housing.</p>
-                  <hr>
-                  <a href="https://evictionresearch.net/washington/report/State_of_Evictions_2020/" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-             <!-- #item32 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-articles recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Formal Social Control in Changing Neighborhoods: Racial Implications of Neighborhood Context on Reactive Policing</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/social_control.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2018</span> <!-- Dec 2018 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Charles C. Lanfear, <br>Lindsey R. Beach, <br> Timothy Thomas</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Article</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Examines how neighborhood change and race shape police responses to incidents.</p>
-                  <hr>
-                  <a href="https://journals.sagepub.com/doi/pdf/10.1111/cico.12346" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-
-             <!-- #item33 -->
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-articles recent-blog-posts">
-              <div class="post-item position-relative h-100">
-                <div class="post-content d-flex flex-column">
-                  <h3 class="post-title">Measures of Human Mobility Using Mobile Phone Records Enhanced with GIS Data</h3>
-                </div>
-                <div class="post-img position-relative overflow-hidden">
-                  <img src="images/research&news/rwanda_mobile.png" class="img-fluid" alt="" aria-hidden="true">
-                  <span class="post-date">2015</span> <!-- Jul 2015 -->
-                </div>
-                <div class="post-content d-flex flex-column">
-                  <div class="meta d-flex align-items-center">
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-person"></i> <span class="ps-2">Nathalie E. Williams, <br>Timothy Thomas, <br>Matthew Dunbar, <br>Nathan Eagle, et al.</span>
-                    </div>
-                    <span class="px-3 text-black-50">/</span>
-                    <div class="d-flex align-items-center">
-                      <i class="bi bi-folder2"></i> <span class="ps-2">Article</span>
-                    </div>
-                  </div>
-                  <br>
-                  <p>Uses mobile phone data and GIS information to develop more accurate measures of human mobility for population behavior and spatial inequity research.</p>
-                  <hr>
-                  <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0133630" class="readmore stretched-link" target="_blank" rel="noopener noreferrer"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-                </div>
-              </div>
-            </div><!-- End Post Item -->
-            
-          </div><!-- End Portfolio Container -->
-
-        </div>
-
-      </div>
-
-    </section><!-- /Projects Section -->
-
   </main>
 
-  <footer id="footer" class="site" role="contentinfo">
-    <div class="grid">
-      <div class="col about">
-        <div class="footer-logos">
-          <a href="index.html" aria-label="Eviction Research Network — Home">
-            <img src="images/ern_logo/1Av2/EvictionStudy_logo_v09_1A_LOGO_BANNER.png" alt="Eviction Research Network" loading="lazy">
-          </a>
-          <span class="footer-logo-divider" aria-hidden="true"></span>
-          <a href="https://sociology.berkeley.edu" target="_blank" rel="noopener noreferrer" aria-label="UC Berkeley Sociology">
-            <img src="images/logos/berkeley/uc-berkeley-sociology_h_blue-on-white.png" alt="UC Berkeley Sociology" loading="lazy" class="berkeley-mark">
-          </a>
-        </div>
+  <!-- ─────────── Footer ─────────── -->
+  <footer class="foot" role="contentinfo">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img src="images/ern_logo/1A/EvictionStudy_logo_v09_1A_LOGO_STACK_REV.png" alt="Eviction Research Network">
+        <!-- UC Berkeley Sociology departmental lockup, approved for this site by
+             Brand Protection (Project #1008, 2026-09-02). Official file, white on
+             its own Berkeley Blue ground; never recolor or crop it. -->
+        <a class="foot-berkeley" href="https://sociology.berkeley.edu" target="_blank" rel="noopener noreferrer"><img src="images/logos/berkeley/uc-berkeley-sociology_h_white_transparent.png" alt="UC Berkeley Sociology"></a>
+        <!-- Affiliation wording is canonical, from library/ORG.md. Do not
+             paraphrase and never write "housed in", which reads as a campus
+             unit. IGS, UDP and CDSS are historical, not current, affiliations. -->
         <p>A research program led by Dr.&nbsp;Tim Thomas, Assistant Researcher in the UC Berkeley Department of Sociology, which serves as its academic home. Affiliated with the Berkeley Institute for Data Science.</p>
-        <div class="social-links" aria-label="Social media">
-          <a href="https://bsky.app/profile/evictionresearch.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Follow on Bluesky"><i class="bi bi-cloud" aria-hidden="true"></i></a>
-          <a href="https://twitter.com/EvictionNet" target="_blank" rel="noopener noreferrer" aria-label="Follow on X (Twitter)"><i class="bi bi-twitter-x" aria-hidden="true"></i></a>
-          <a href="https://www.linkedin.com/company/evictionresearch/" target="_blank" rel="noopener noreferrer" aria-label="Follow on LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
-          <a href="mailto:evictions@berkeley.edu?Subject=Contact%20through%20website" aria-label="Email us"><i class="bi bi-envelope" aria-hidden="true"></i></a>
-        </div>
       </div>
-
-      <div class="col">
-        <h3>Research</h3>
-        <ul>
-          <li><a href="https://evictionresearch.net/hprm/" target="_blank" rel="noopener noreferrer">HPRM</a></li>
-          <li><a href="research.html">Publications</a></li>
-          <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="news.html">News &amp; Press</a></li>
-        </ul>
+      <div class="foot-col">
+        <span>Data</span>
+        <a href="index.html#atlas">Maps &amp; profiles</a>
+        <a href="https://evictionresearch.net/hprm/" target="_blank" rel="noopener noreferrer">HPRM risk maps</a>
+        <a href="eviction-data-atlas.html" target="_blank" rel="noopener noreferrer">U.S. Eviction Data Directory</a>
+        <a href="state-of-eviction-data/" target="_blank" rel="noopener noreferrer">The State of Eviction Data</a>
       </div>
-
-      <div class="col">
-        <h3>Maps &amp; Profiles</h3>
-        <ul>
-          <li><a href="https://evictionresearch.net/california/" target="_blank" rel="noopener noreferrer">California</a></li>
-          <li><a href="https://evictionresearch.net/delaware/" target="_blank" rel="noopener noreferrer">Delaware</a></li>
-          <li><a href="https://evictionresearch.net/indiana/" target="_blank" rel="noopener noreferrer">Indiana</a></li>
-          <li><a href="https://evictionresearch.net/maryland/report/baltimore.html" target="_blank" rel="noopener noreferrer">Maryland</a></li>
-          <li><a href="https://evictionresearch.net/minnesota/" target="_blank" rel="noopener noreferrer">Minnesota</a></li>
-          <li><a href="https://evictionresearch.net/ohio/dayton.html" target="_blank" rel="noopener noreferrer">Ohio</a></li>
-          <li><a href="https://evictionresearch.net/oregon/" target="_blank" rel="noopener noreferrer">Oregon</a></li>
-          <li><a href="https://evictionresearch.net/washington/" target="_blank" rel="noopener noreferrer">Washington</a></li>
-        </ul>
+      <div class="foot-col">
+        <span>Research</span>
+        <a href="research.html" target="_blank" rel="noopener noreferrer">Publications</a>
+        <a href="policy.html" target="_blank" rel="noopener noreferrer">What works</a>
+        <a href="methodology.html" target="_blank" rel="noopener noreferrer">Methodology</a>
+        <a href="understanding-eviction.html" target="_blank" rel="noopener noreferrer">Understanding eviction</a>
+        <a href="news.html" target="_blank" rel="noopener noreferrer">News &amp; press</a>
       </div>
-
-      <div class="col">
-        <h3>Resources</h3>
-        <ul>
-          <li><a href="resources.html">Eviction Help</a></li>
-          <li><a href="research.html">Other Research</a></li>
-          <li><a href="glossary.html">Glossary</a></li>
-          <li><a href="about.html">About &amp; Team</a></li>
-          <li><a href="mailto:evictions@berkeley.edu?Subject=Contact%20through%20website">Contact</a></li>
-        </ul>
+      <div class="foot-col">
+        <span>Contact</span>
+        <a href="mailto:evictions@berkeley.edu?Subject=Contact%20through%20website">evictions@berkeley.edu</a>
+        <a href="https://bsky.app/profile/evictionresearch.bsky.social" target="_blank" rel="noopener noreferrer">Bluesky</a>
+        <a href="https://www.linkedin.com/company/evictionresearch/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/evictionresearch" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-
-      <div class="col">
-        <h3>Affiliated With</h3>
-        <ul>
-          <li><a href="https://sociology.berkeley.edu" target="_blank" rel="noopener noreferrer">UC Berkeley Sociology</a></li>
-          <li><a href="https://bids.berkeley.edu" target="_blank" rel="noopener noreferrer">BIDS</a></li>
-          <li><a href="https://www.urbandisplacement.org" target="_blank" rel="noopener noreferrer">Urban Displacement Project</a></li>
-          <li><a href="https://igs.berkeley.edu" target="_blank" rel="noopener noreferrer">IGS Berkeley</a></li>
-        </ul>
-      </div>
-
-      <div class="imprint">
-        <span>&copy; 2026 <strong>Eviction Research Network</strong>, UC Berkeley Department of Sociology. All rights reserved. Citations archived via <a href="https://zenodo.org/" target="_blank" rel="noopener noreferrer">Zenodo DOI</a>.</span>
-      
-        <span class="footer-a11y" style="display:block;margin-top:8px"><a href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue" target="_blank" rel="noopener noreferrer">Report a web accessibility issue</a></span>
+    </div>
+    <div class="foot-bar">
+      <div class="wrap">
+        <span>© 2026 Eviction Research Network · University of California, Berkeley</span>
+        <span><a href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue" target="_blank" rel="noopener noreferrer">Report a web accessibility issue</a></span>
       </div>
     </div>
   </footer>
 
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files (this page uses AOS + Isotope for the portfolio filter; dropped Glightbox/Swiper/PureCounter/php-email-form) -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
-  <script src="assets/vendor/aos/aos.js" defer></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js" defer></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js" defer></script>
-  <script src="https://player.vimeo.com/api/player.js" defer></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js" defer></script>
+  <!-- Filter tabs: show the cards of one kind, or all of them. Without
+       JavaScript every card stays visible. -->
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      document.querySelectorAll('.post-img.video-overlay').forEach(function(videoCard) {
-        var iframe = videoCard.querySelector('iframe');
-        var overlay = videoCard.querySelector('.video-click-overlay');
-        var postDate = videoCard.querySelector('.post-date');
-        if (!iframe || !overlay || !postDate) return;
-
-        var player = new Vimeo.Player(iframe);
-
-        var hideOverlay = function() {
-          postDate.style.display = 'none';
-          overlay.style.display = 'none';
-          overlay.style.pointerEvents = 'none';
-        };
-
-        var showOverlay = function() {
-          postDate.style.display = '';
-          overlay.style.display = 'block';
-          overlay.style.pointerEvents = 'auto';
-        };
-
-        overlay.addEventListener('click', function() {
-          hideOverlay();
-          player.play().catch(function() {
-            // ignore autoplay restrictions
-          });
-        });
-
-        player.on('play', hideOverlay);
-        player.on('pause', showOverlay);
-        player.on('ended', showOverlay);
-      });
-
-      document.querySelectorAll('.post-item.video-link-card').forEach(function(card) {
-        card.addEventListener('click', function(event) {
-          if (event.target.closest('.post-img')) return;
-          if (event.target.closest('a')) return;
-          var readmore = card.querySelector('a.readmore');
-          if (readmore) {
-            readmore.click();
-          }
+    (function () {
+      var pills = document.querySelector('.pills');
+      var cards = [].slice.call(document.querySelectorAll('.news-card'));
+      if (!pills || !cards.length) return;
+      pills.addEventListener('click', function (e) {
+        var b = e.target.closest('.pill');
+        if (!b) return;
+        pills.querySelectorAll('.pill').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        var kind = b.getAttribute('data-filter') || '';
+        cards.forEach(function (c) {
+          var hit = !kind || c.getAttribute('data-kind') === kind;
+          c.hidden = !hit;
         });
       });
-    });
+    })();
   </script>
 
-</body>
 
-</html>
+
+</body></html>

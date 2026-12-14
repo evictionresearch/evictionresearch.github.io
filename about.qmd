@@ -111,11 +111,9 @@ mission:
       The same patterns appear in state after state, and they follow lines
       drawn by earlier housing policy, including redlining. Because a stable
       home shapes health, schooling, and work, eviction reaches well beyond the
-      courtroom. ERN exists to make those patterns visible. We collect court
-      records, standardize them, and publish maps and trends that show where
-      evictions are concentrated, who they fall on, and how they change over
-      time, so that tenants, advocates, agencies, and researchers can see the
-      problem in their own communities and act on it.
+      courtroom. ERN exists to make those patterns visible, so that tenants,
+      advocates, agencies, and researchers can see the problem in their own
+      communities and act on it.
   image:
     src: "images/about_page/blackandwhitezone.jpeg"
     # The old page called this a map of a redlined zone. It is a photograph.
@@ -162,8 +160,8 @@ work:
       icon: "megaphone"
       body: >-
         We bring the evidence to legislators, agencies, and courts, and we
-        advise on policies that reduce preventable evictions and their
-        disproportionate impact on vulnerable communities.
+        advise on policies that reduce preventable evictions and the harm they
+        do to the people they fall on most.
 
 team:
   eyebrow: "The team"
@@ -565,6 +563,9 @@ site_footer:
           newtab: true
         - label: "U.S. Eviction Data Directory"
           href: "eviction-data-atlas.html"
+          newtab: true
+        - label: "The State of Eviction Data"
+          href: "state-of-eviction-data/"
           newtab: true
     - heading: "Research"
       links:

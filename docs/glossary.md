@@ -4,8 +4,8 @@ description: "Plain-language definitions of the housing, eviction, and displacem
 keywords: "eviction glossary, displacement terms, housing precarity definitions, HPRM glossary, EDR, EER, area median income, unlawful detainer"
 kicker: "Reference"
 h1: "A glossary of <em>eviction &amp; displacement</em> terms."
-lead: "The words behind the data. These are the terms that recur across our maps, reports, and risk models — written to be read without a subscription or a statistics degree. Use the A–Z jumps or the filter box to find one."
-updated: "2026-06-22"
+lead: "The words behind the data. These are the terms that recur across our maps, reports, and risk models, written to be read without a subscription or a statistics degree. Use the A–Z jumps or the filter box to find one."
+updated: "2026-11-05"
 ---
 
 <!-- =============================================================================
@@ -39,7 +39,7 @@ The U.S. Census Bureau's ongoing survey of households. ERN draws most of its dem
 ## Area Median Income (AMI)
 Category: Income & housing
 See also: AMI tiers, Cost burden
-The midpoint of household income for a county or metropolitan area, published each year by HUD. Affordability and program-eligibility thresholds are usually written as a share of AMI — for example, a unit "affordable at 50% of AMI."
+The midpoint of household income for a county or metropolitan area, published each year by HUD. Affordability and program-eligibility thresholds are usually written as a share of AMI, for example a unit "affordable at 50% of AMI."
 
 ## AMI tiers (ELI, VLI, LI)
 Category: Income & housing
@@ -54,7 +54,7 @@ A machine-learning method that sums many small regression trees to predict an ou
 ## Census tract
 Category: Geography & data
 See also: GEOID
-A small, relatively stable geographic unit defined by the Census Bureau, typically holding 1,200–8,000 people. Tracts are the primary unit of analysis for ERN's national models — roughly 83,500 of them cover the contiguous United States.
+A small, relatively stable geographic unit defined by the Census Bureau, typically holding 1,200–8,000 people. Tracts are the primary unit of analysis for ERN's national models, and roughly 83,500 of them cover the contiguous United States.
 
 ## Choropleth
 Category: Geography & data
@@ -73,7 +73,7 @@ Spending more than 30% of household income on housing; spending more than 50% is
 ## Displacement
 Category: Displacement & neighborhood change
 See also: Hard displacement, Soft displacement, Gentrification
-The involuntary movement of residents out of their home or neighborhood because of forces they cannot control — rising rents, eviction, redevelopment, or the loss of affordable units. ERN distinguishes **hard** and **soft** displacement.
+The involuntary movement of residents out of their home or neighborhood because of forces they cannot control, such as rising rents, eviction, redevelopment, or the loss of affordable units. ERN distinguishes **hard** and **soft** displacement.
 
 ## Divergence
 Category: Risk model
@@ -98,7 +98,7 @@ The legal process by which a landlord removes a tenant from a rental unit. In da
 ## Eviction filing
 Category: Eviction & court process
 See also: Eviction, Eviction filing rate, Serial filing
-A landlord's formal start of an eviction case in court. A filing is not the same as a removal — many are dismissed, settled, or used as a debt-collection tactic — but filings are the most consistently recorded signal of eviction pressure.
+A landlord's formal start of an eviction case in court. A filing is not the same as a removal. Many filings are dismissed, settled, or used as a debt-collection tactic. Still, filings are the most consistently recorded signal of eviction pressure.
 
 ## Eviction filing rate
 Category: Eviction & court process
@@ -113,7 +113,7 @@ A tract's eviction filing rate divided by its state's average rate, so **1.0** m
 ## Eviction record (sealing)
 Category: Eviction & court process
 See also: Serial filing, Tenant protection
-The court record an eviction filing creates, which tenant-screening companies use to deny future housing — even when the case was dismissed or the tenant won. **Sealing** laws hide or expunge these records so a single filing doesn't follow a tenant for years.
+The court record an eviction filing creates, which tenant-screening companies use to deny future housing even when the case was dismissed or the tenant won. **Sealing** laws hide or expunge these records so a single filing doesn't follow a tenant for years.
 
 ## Gentrification
 Category: Displacement & neighborhood change
@@ -123,12 +123,12 @@ The process by which an influx of higher-income residents and investment raises 
 ## GEOID
 Category: Geography & data
 See also: Census tract
-The unique identifier for a Census geography. A tract GEOID is an 11-digit FIPS code — 2 digits of state, 3 of county, 6 of tract. It is the key used to join ERN model output to other datasets.
+The unique identifier for a Census geography. A tract GEOID is an 11-digit FIPS code made of 2 digits for the state, 3 for the county, and 6 for the tract. It is the key used to join ERN model output to other datasets.
 
 ## Hard displacement
 Category: Displacement & neighborhood change
 See also: Soft displacement, Estimated Eviction Risk, Eviction
-Displacement through a formal, involuntary event — most often eviction, but also condemnation or the expiration of an affordability agreement. ERN proxies hard displacement with eviction filings, via the EER model.
+Displacement through a formal, involuntary event, most often eviction but also condemnation or the expiration of an affordability agreement. ERN proxies hard displacement with eviction filings, via the EER model.
 
 ## Housing Choice Voucher (Section 8)
 Category: Policy & protections
@@ -143,26 +143,26 @@ ERN's national, census-tract index of housing instability. It combines a displac
 ## Just cause eviction
 Category: Policy & protections
 See also: Notice to vacate, Tenant protection
-A protection that lets landlords end a tenancy only for specified, legitimate reasons — such as nonpayment or a lease violation — rather than arbitrarily. Just-cause laws curb no-fault and retaliatory evictions.
+A protection that lets landlords end a tenancy only for specified, legitimate reasons, such as nonpayment or a lease violation, rather than arbitrarily. Just-cause laws curb no-fault and retaliatory evictions.
 
 ## Neighborhood typology
 Category: Displacement & neighborhood change
 See also: Gentrification, Displacement
-A classification of neighborhoods by their stage of housing-market and socioeconomic change — for example, stable, at-risk, actively gentrifying, or advanced gentrification. Typologies help match the right intervention to the right stage.
+A classification of neighborhoods by their stage of housing-market and socioeconomic change, for example stable, at-risk, actively gentrifying, or advanced gentrification. Typologies help match the right intervention to the right stage.
 
 ## Net migration rate (NMR)
 Category: Risk model
 See also: Estimated Displacement Risk, Soft displacement, AMI tiers
-Predicted in-migration minus out-migration of households for a tract — the raw quantity behind the EDR model. A strongly negative NMR for low-income renters signals the out-flow consistent with displacement.
+Predicted in-migration minus out-migration of households for a tract. It is the raw quantity behind the EDR model. A strongly negative NMR for low-income renters signals the out-flow consistent with displacement.
 
 ## Notice to vacate (notice period)
 Category: Policy & protections
 See also: Just cause eviction, Eviction filing
-The written notice a landlord must give before filing to evict, and the minimum number of days a tenant has to respond. Length is set by state law — Washington, for example, expanded its pay-or-vacate notice from **3 to 14 days**, a change ERN's disparity analysis helped support.
+The written notice a landlord must give before filing to evict, and the minimum number of days a tenant has to respond. State law sets the length. Washington, for example, expanded its pay-or-vacate notice from **3 to 14 days**, a change ERN's disparity analysis helped support.
 
 ## Permanent supportive housing (PSH)
 Category: Policy & protections
-Long-term, affordable housing paired with voluntary services — case management, health care — for people with disabilities or histories of homelessness, with no requirement to "earn" housing through treatment compliance. A core **Housing First** model.
+Long-term, affordable housing paired with voluntary services, such as case management and health care, for people with disabilities or histories of homelessness. Residents do not have to "earn" housing through treatment compliance. A core **Housing First** model.
 
 ## Redlining
 Category: Policy & protections
@@ -172,12 +172,12 @@ The federally backed 1930s practice of grading neighborhoods for mortgage risk a
 ## Renter household
 Category: Income & housing
 See also: Eviction filing rate
-A household that rents rather than owns its home — the population at risk of eviction, and the denominator for filing-rate measures. The HPRM only maps tracts with at least one renter household.
+A household that rents rather than owns its home. Renter households are the population at risk of eviction and the denominator for filing-rate measures. The HPRM only maps tracts with at least one renter household.
 
 ## Right to counsel
 Category: Policy & protections
 See also: Eviction, Just cause eviction
-A policy guaranteeing tenants legal representation in eviction proceedings, where landlords are usually represented and tenants usually are not. Jurisdictions that adopt it see markedly higher rates of tenants staying housed.
+A policy guaranteeing tenants legal representation in eviction proceedings, where landlords are usually represented and tenants usually are not. Jurisdictions that adopt it see more tenants stay housed.
 
 ## Serial filing (repeat filing)
 Category: Eviction & court process
@@ -187,14 +187,14 @@ Repeated eviction filings against the same tenant at the same address, often mon
 ## Soft displacement
 Category: Displacement & neighborhood change
 See also: Hard displacement, Estimated Displacement Risk, Gentrification
-Displacement through market pressure rather than a single legal event — when rising rents and neighborhood change push low-income households to leave or keep them from moving in. ERN models soft displacement with the EDR.
+Displacement through market pressure rather than a single legal event, when rising rents and neighborhood change push low-income households to leave or keep them from moving in. ERN models soft displacement with the EDR.
 
 ## Tenant protection
 Category: Policy & protections
 See also: Just cause eviction, Right to counsel, Notice to vacate
-The body of laws and policies that shift bargaining power toward renters — rent regulation, just-cause rules, right to counsel, record sealing, and longer notice periods. ERN evaluates where such protections are strongest and weakest.
+The body of laws and policies that shift bargaining power toward renters, among them rent regulation, just-cause rules, right to counsel, record sealing, and longer notice periods. ERN evaluates where such protections are strongest and weakest.
 
 ## Unlawful detainer (UD)
 Category: Eviction & court process
 See also: Eviction filing, Eviction
-The formal legal term, in many states, for an eviction lawsuit — a landlord's court action to recover possession of a property. Court "UD" records are a primary raw source for ERN's eviction data.
+The formal legal term, in many states, for an eviction lawsuit, a landlord's court action to recover possession of a property. Court "UD" records are a primary raw source for ERN's eviction data.

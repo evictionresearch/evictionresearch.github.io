@@ -1,0 +1,194 @@
+/*
+ * methodology-2026.css: page sheet for the Methodology page (methodology.html,
+ * built from methodology.qmd with _extensions/ern/methodology). Loads after
+ * ern-2026.css and adds only what the design system has no component for:
+ * the stat row, the five-stage flow, stage and partner cards, the deep-dive
+ * contents rail and body, the FAQ, and the citation block. Tokens come from
+ * ern-2026.css; no new colours here.
+ */
+
+/* ─── Hero ─── */
+.method-top { padding-bottom: 36px; }
+.method-hero { max-width: 66ch; }
+.method-hero h1 { max-width: 22ch; }
+
+h3, h4 { color: var(--ink); }
+
+/* ─── Stats (the policy page's stat row) ─── */
+.statrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding-bottom: 48px; }
+.stat { border-top: 3px solid var(--ink); padding: 14px 2px 4px; }
+.stat .v {
+  font-size: 38px; font-weight: 650; line-height: 1.05; color: var(--ink);
+  letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+}
+.stat .l { font-size: 13.5px; line-height: 1.45; color: var(--body); margin-top: 7px; }
+
+/* ─── The five-stage flow: numbered circles joined by a hairline ─── */
+.flow {
+  list-style: none; counter-reset: st; margin: 8px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;
+}
+.flow li { counter-increment: st; position: relative; padding-top: 58px; }
+.flow li::before {
+  content: counter(st); position: absolute; left: 0; top: 0;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.flow li:not(:last-child)::after {
+  content: ""; position: absolute; left: 48px; right: -16px; top: 20px;
+  height: 1px; background: rgba(25, 34, 44, 0.22);
+}
+.flow h4 { font-size: 16.5px; font-weight: 600; line-height: 1.3; margin: 0 0 6px; }
+.flow p { font-size: 14px; line-height: 1.6; color: var(--body); margin: 0; text-wrap: pretty; }
+
+/* ─── Callouts (the policy page's form: a paper box with a red rule) ─── */
+.callout {
+  margin: 26px 0; padding: 20px 24px;
+  background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--accent-deep);
+}
+.callout .callout-k {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.28em;
+  text-transform: uppercase; color: var(--accent-deep); margin: 0 0 10px;
+}
+.callout p { font-size: 15px; line-height: 1.65; color: var(--body); margin: 0 0 10px; max-width: 80ch; text-wrap: pretty; }
+.callout p:last-child { margin-bottom: 0; }
+.callout a { text-decoration: underline; text-underline-offset: 2px; }
+.callout a.more { text-decoration: none; display: inline-block; }
+.callout a.more:hover { text-decoration: underline; }
+.callout.baseline { margin-top: 44px; max-width: 920px; }
+
+/* ─── Stage cards ─── */
+.stage-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; margin-top: 12px; }
+.stage-card {
+  display: flex; flex-direction: column; gap: 8px;
+  border-top: 1px solid rgba(25, 34, 44, 0.18); padding-top: 16px;
+}
+/* Restore the system kicker over the card paragraph rule */
+.stage-card p.kicker, .partner-card p.kicker { font-size: 11px; line-height: 1.4; color: var(--accent-deep); }
+.stage-card .kicker { margin: 0; }
+.stage-card h3 { font-size: 19px; font-weight: 600; line-height: 1.3; margin: 0; }
+.stage-card p { font-size: 14.5px; line-height: 1.65; color: var(--body); margin: 0; text-wrap: pretty; }
+.stage-card .more { text-decoration: none; padding-top: 6px; }
+.stage-card .more:hover { text-decoration: underline; }
+
+/* ─── Deep dive: contents rail and body ─── */
+.method-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 12px; }
+.method-toc {
+  position: sticky; top: 110px;
+  border-left: 1px solid var(--rule); padding: 2px 0;
+}
+.method-toc .toc-eyebrow {
+  display: block; padding-left: 16px; margin-bottom: 10px;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted);
+}
+.method-toc ol { list-style: none; margin: 0; padding: 0; }
+.method-toc a {
+  display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent;
+  font-size: 14px; line-height: 1.4; color: var(--body); text-decoration: none;
+}
+.method-toc ol ol a { font-size: 13px; padding: 4px 0 4px 28px; color: var(--muted); }
+.method-toc a:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 2px; }
+.method-toc a[aria-current] { color: var(--ink); font-weight: 600; border-left-color: var(--accent-deep); }
+
+.method-body { max-width: 76ch; }
+.method-body h2 {
+  font-size: 30px; font-weight: 300; line-height: 1.15; letter-spacing: -0.018em; max-width: none;
+  margin: 52px 0 16px; padding-top: 28px; border-top: 1px solid rgba(25, 34, 44, 0.18);
+}
+.method-body h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+.method-body h3 { font-size: 18px; font-weight: 600; line-height: 1.35; margin: 30px 0 8px; }
+.method-body > p, .method-body > ol { font-size: 16px; line-height: 1.72; color: var(--body); margin: 0 0 16px; text-wrap: pretty; }
+.method-body a { text-decoration: underline; text-underline-offset: 2px; }
+.method-body strong { color: var(--ink); font-weight: 600; }
+.method-body > ol { padding-left: 1.3em; }
+.method-body > ol > li { margin-bottom: 12px; padding-left: 4px; }
+.method-body ol ul { margin: 8px 0 0; padding-left: 1.2em; font-size: 15px; line-height: 1.65; color: var(--muted); }
+.method-body p.small.canon { font-size: 14px; margin-bottom: 14px; }
+.method-body h2, .method-body h3 { scroll-margin-top: 110px; }
+
+/* ─── Partner cards ─── */
+.partner-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 12px; }
+.partner-card { background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--ink); border-radius: 4px; padding: 20px 22px; }
+.partner-card .kicker { margin: 0 0 8px; }
+.partner-card h4 { font-size: 17px; font-weight: 600; line-height: 1.3; margin: 0 0 8px; }
+.partner-card p { font-size: 14.5px; line-height: 1.6; color: var(--body); margin: 0; text-wrap: pretty; }
+
+/* ─── FAQ ─── */
+.faq-list { max-width: 860px; margin-top: 12px; border-bottom: 1px solid rgba(25, 34, 44, 0.18); }
+.faq-list details { border-top: 1px solid rgba(25, 34, 44, 0.18); }
+.faq-list summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: 18px 44px 18px 0; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--ink);
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+/* A plus that turns to a minus: two hairline bars, no glyph. */
+.faq-list summary::before, .faq-list summary::after {
+  content: ""; position: absolute; right: 8px; top: 50%;
+  width: 14px; height: 1.5px; background: var(--ink); transition: transform 180ms ease;
+}
+.faq-list summary::after { transform: rotate(90deg); }
+.faq-list details[open] summary::after { transform: rotate(0deg); }
+.faq-list summary:hover { color: var(--accent-deep); }
+.faq-list summary:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 3px; }
+.faq-body { padding: 0 44px 20px 0; }
+.faq-body p { font-size: 15.5px; line-height: 1.7; color: var(--body); margin: 0; max-width: 76ch; text-wrap: pretty; }
+.faq-body a { text-decoration: underline; text-underline-offset: 2px; }
+code {
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.92em;
+  background: rgba(25, 34, 44, 0.06); border-radius: 3px; padding: 1px 5px;
+}
+
+/* ─── Citation ─── */
+.cite-block {
+  margin: 20px 0 22px; padding: 22px 26px; max-width: 860px; overflow-x: auto;
+  background: var(--ink); color: #fff; border-radius: 4px;
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.65;
+}
+.cite-block code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.cite-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ─── Lineage ─── */
+.lineage h2 { max-width: 26ch; }
+.lineage .sub { max-width: 66ch; }
+.lineage .sub strong { color: var(--ink); font-weight: 600; }
+.lineage .small a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ─── Closing band ─── */
+.cta-copy { max-width: 60ch; }
+
+/* Text for screen readers only */
+.a11y-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1100px) {
+  .flow { grid-template-columns: 1fr; gap: 0; }
+  .flow li { padding: 0 0 22px 58px; }
+  .flow li::before { top: -4px; }
+  .flow li:not(:last-child)::after { left: 20px; right: auto; top: 40px; bottom: 0; width: 1px; height: auto; }
+}
+@media (max-width: 1000px) {
+  .statrow { grid-template-columns: 1fr 1fr; gap: 22px; }
+  .stage-cards, .partner-cards { grid-template-columns: 1fr 1fr; }
+  .method-layout { grid-template-columns: 1fr; gap: 28px; }
+  .method-toc { position: static; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 14px 6px 10px; }
+  .method-toc a { border-left: none; margin-left: 0; }
+  .method-toc a[aria-current] { color: var(--body); font-weight: 400; }
+  .method-body h2, .method-body h3 { scroll-margin-top: 150px; }
+}
+@media (max-width: 900px) {
+  .stage-cards, .partner-cards { grid-template-columns: 1fr; gap: 26px; }
+  .partner-cards { gap: 16px; }
+  .method-body h2 { font-size: 26px; }
+}
+@media (max-width: 600px) {
+  .stat .v { font-size: 30px; }
+  .method-body h2, .method-body h3 { scroll-margin-top: 196px; }
+  section { scroll-margin-top: 196px; }
+  .cite-block { padding: 18px 16px; font-size: 12.5px; }
+}

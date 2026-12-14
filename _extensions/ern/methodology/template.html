@@ -1,0 +1,248 @@
+$-- Methodology (methodology.qmd). Every heading, card, question, and link is
+$-- a front-matter field; the technical deep dive is the .qmd body, passed
+$-- through as raw HTML into the right-hand column of #deep-dive. Comments
+$-- here use pandoc's $-- form so none of them reaches the served page.
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>$title$</title>
+  <meta name="description" content="$meta.description$">
+  <meta name="keywords" content="$meta.keywords$">
+  <meta name="author" content="$meta.author$">
+
+  <link rel="canonical" href="$meta.canonical$">
+
+  <meta property="og:title" content="$meta.og_title$">
+  <meta property="og:description" content="$meta.og_description$">
+  <meta property="og:url" content="$meta.canonical$">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="$meta.og_image$">
+  <meta property="og:site_name" content="Eviction Research Network">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+$-- Inter is the canonical ERN brand font (decided 2026-04-29, see BRAND.md).
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="assets/css/ern-2026.css" rel="stylesheet">
+  <link href="assets/css/methodology-2026.css" rel="stylesheet">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="head">
+    <div class="wrap head-in">
+      <a href="index.html" aria-label="Eviction Research Network — home">
+        <img src="$logos.logo$" alt="Eviction Research Network">
+      </a>
+      <nav class="nav" aria-label="Primary">
+$for(nav)$        <a$if(nav.button)$ class="btn sm"$endif$ href="$nav.href$"$if(nav.current)$ aria-current="page"$endif$$if(nav.newtab)$ target="_blank" rel="noopener noreferrer"$endif$>$nav.label$</a>
+$endfor$      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="wrap sec-hero method-top">
+      <div class="hero-in method-hero">
+        <p class="eyebrow">$hero.eyebrow$</p>
+        <h1>$hero.h1_lead$ <em>$hero.h1_em$</em>$hero.h1_tail$</h1>
+        <p class="lede">$hero.lede$</p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="$stats.label$">
+      <div class="statrow">
+$for(stats.items)$        <div class="stat">
+          <div class="v">$it.v$</div>
+          <div class="l">$it.l$</div>
+        </div>
+$endfor$      </div>
+    </section>
+
+    <section id="pipeline" class="band">
+      <div class="wrap sec">
+        <p class="eyebrow">$pipeline.eyebrow$</p>
+        <h2>$pipeline.heading$</h2>
+        <h3 class="a11y-hidden">$pipeline.hidden_heading$</h3>
+        <p class="sub">$pipeline.sub$</p>
+        <ol class="flow">
+$for(pipeline.stages)$          <li>
+            <h4>$it.name$</h4>
+            <p>$it.body$</p>
+          </li>
+$endfor$        </ol>
+        <div class="callout baseline">
+          <p class="callout-k">$pipeline.callout.label$</p>
+$for(pipeline.callout.paras)$          <p>$it$</p>
+$endfor$        </div>
+      </div>
+    </section>
+
+    <section id="stages">
+      <div class="wrap sec">
+        <p class="eyebrow">$stages.eyebrow$</p>
+        <h2>$stages.heading$</h2>
+        <div class="stage-cards">
+$for(stages.cards)$          <article class="stage-card">
+            <p class="kicker">$it.num$</p>
+            <h3>$it.title$</h3>
+            <p>$it.body$</p>
+            <a class="more" href="$it.href$"$if(it.newtab)$ target="_blank" rel="noopener noreferrer"$endif$>$it.link$</a>
+          </article>
+$endfor$        </div>
+      </div>
+    </section>
+
+$-- The technical deep dive: a sticky contents list on wide screens, the
+$-- body of methodology.qmd beside it. The script at the foot of the page
+$-- marks the subsection in view.
+    <section id="deep-dive" class="band">
+      <div class="wrap sec">
+        <p class="eyebrow">$deepdive.eyebrow$</p>
+        <h2>$deepdive.heading$</h2>
+        <div class="method-layout">
+          <aside class="method-toc" aria-label="$deepdive.toc.label$">
+            <span class="toc-eyebrow">$deepdive.toc.heading$</span>
+            <ol>
+$for(deepdive.toc.items)$              <li><a href="$it.href$">$it.label$</a>$if(it.children)$
+                <ol>
+$for(it.children)$                  <li><a href="$it.href$">$it.label$</a></li>
+$endfor$                </ol>
+              $endif$</li>
+$endfor$            </ol>
+          </aside>
+          <div class="method-body">
+$body$
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="partners">
+      <div class="wrap sec">
+        <p class="eyebrow">$partners.eyebrow$</p>
+        <h2>$partners.heading$</h2>
+        <h3 class="a11y-hidden">$partners.hidden_heading$</h3>
+        <div class="partner-cards">
+$for(partners.cards)$          <article class="partner-card">
+            <p class="kicker">$it.meta$</p>
+            <h4>$it.name$</h4>
+            <p>$it.body$</p>
+          </article>
+$endfor$        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band">
+      <div class="wrap sec">
+        <p class="eyebrow">$faq.eyebrow$</p>
+        <h2>$faq.heading$</h2>
+        <div class="faq-list">
+$for(faq.items)$          <details>
+            <summary>$it.q$</summary>
+            <div class="faq-body">
+              <p>$it.a$</p>
+            </div>
+          </details>
+$endfor$        </div>
+      </div>
+    </section>
+
+    <section id="cite">
+      <div class="wrap sec">
+        <p class="eyebrow">$cite.eyebrow$</p>
+        <h2>$cite.heading$</h2>
+$cite.bibtex$
+        <div class="cite-actions">
+$for(cite.buttons)$          <a class="btn$if(it.ghost)$ ghost$endif$" href="$it.href$"$if(it.newtab)$ target="_blank" rel="noopener noreferrer"$endif$>$it.label$</a>
+$endfor$        </div>
+      </div>
+    </section>
+
+    <section id="lineage" class="band">
+      <div class="wrap sec lineage">
+        <p class="eyebrow">$lineage.eyebrow$</p>
+        <h2>$lineage.h2_lead$ <em>$lineage.h2_em$</em> $lineage.h2_tail$</h2>
+        <p class="sub">$lineage.desc$</p>
+        <p class="prose">$lineage.body$</p>
+        <p class="small">$lineage.reading$</p>
+      </div>
+    </section>
+
+    <section class="band-dark">
+      <div class="wrap sec-sm partner-in">
+        <div class="cta-copy">
+          <h2 class="on-dark">$cta.h2_lead$ <em>$cta.h2_em$</em></h2>
+          <p class="body">$cta.body$</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="$cta.button.href$">$cta.button.label$</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img src="$logos.logo_stacked_reversed$" alt="Eviction Research Network">
+$-- UC Berkeley Sociology departmental lockup, approved for this site by
+$-- Brand Protection (Project #1008, 2026-09-02); white on a transparent
+$-- ground for the dark footer. Never recolor or crop it.
+        <a class="foot-berkeley" href="https://sociology.berkeley.edu" target="_blank" rel="noopener noreferrer"><img src="$logos.berkeley_lockup_reversed$" alt="UC Berkeley Sociology"></a>
+$-- Affiliation wording is canonical, from library/ORG.md. Do not paraphrase
+$-- and never write "housed in", which reads as a campus unit. IGS, UDP and
+$-- CDSS are historical, not current, affiliations.
+        <p>$site_footer.affiliation$</p>
+      </div>
+$for(site_footer.columns)$      <div class="foot-col">
+        <span>$it.heading$</span>
+$for(it.links)$        <a href="$it.href$"$if(it.newtab)$ target="_blank" rel="noopener noreferrer"$endif$>$it.label$</a>
+$endfor$      </div>
+$endfor$    </div>
+    <div class="foot-bar">
+      <div class="wrap">
+        <span>$site_footer.copyright$</span>
+        <span><a href="$site_footer.accessibility.href$" target="_blank" rel="noopener noreferrer">$site_footer.accessibility.label$</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* Deep-dive contents: mark the subsection being read, the last heading in
+     the body whose top has passed under the header. */
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.method-toc a[href^="#"]'));
+    var heads = [].slice.call(document.querySelectorAll('.method-body [id]'));
+    if (!links.length || !heads.length) return;
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var queued = false;
+    function update() {
+      queued = false;
+      var cur = null;
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getBoundingClientRect().top <= 200) cur = heads[i]; else break;
+      }
+      links.forEach(function (a) { a.removeAttribute('aria-current'); });
+      if (cur && byId[cur.id]) byId[cur.id].setAttribute('aria-current', 'true');
+    }
+    window.addEventListener('scroll', function () {
+      if (!queued) { queued = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+  </script>
+</body>
+
+</html>

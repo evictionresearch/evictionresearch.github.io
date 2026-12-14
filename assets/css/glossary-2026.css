@@ -1,0 +1,96 @@
+/*!
+ * glossary-2026.css: the glossary page.
+ *
+ * Loads on top of ern-2026.css and adds only what that sheet has no
+ * component for: the filter box, the A-Z jump bar, and the term entries.
+ * The markup inside the term list is written by code/render_glossary.R, so
+ * the class names here follow that script.
+ */
+
+.visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+/* ─── Hero ─── */
+.glossary-hero { padding-bottom: 28px; }
+.glossary-hero .meta { margin-bottom: 0; }
+.glossary-sec { padding-bottom: 80px; }
+
+/* ─── Filter ─── */
+.glossary-controls { margin: 0 0 16px; }
+.glossary-filter {
+  width: 100%; max-width: 440px;
+  font-family: inherit; font-size: 15px; color: var(--ink);
+  background: var(--paper); border: 1px solid rgba(25, 34, 44, 0.18);
+  border-radius: 4px; padding: 12px 14px;
+}
+.glossary-filter::placeholder { color: var(--muted); }
+.glossary-filter:focus {
+  outline: none; border-color: var(--accent-deep);
+  box-shadow: 0 0 0 3px rgba(249, 50, 43, 0.16);
+}
+
+/* ─── A-Z jump bar ─── */
+/* Sticks under the header (84px tall plus its 1px rule) on wide screens. */
+.glossary-az {
+  display: flex; flex-wrap: wrap; gap: 2px;
+  margin: 0 0 8px; padding: 10px 0;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  position: sticky; top: 85px; z-index: 5;
+  background: rgba(255, 255, 255, 0.96);
+}
+.glossary-az a, .glossary-az span {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 4px;
+  font-size: 13px; font-weight: 600; text-decoration: none;
+}
+.glossary-az a { color: var(--accent-deep); }
+.glossary-az a:hover { background: var(--accent-deep); color: #fff; }
+.glossary-az span { color: #b6c2cf; }
+
+/* ─── Terms ─── */
+/* scroll-margin clears the sticky header and the jump bar after a jump.
+   --head-h is the header's measured height, set by the page script, since
+   the header wraps to a taller block on narrow screens. */
+.glossary-list h2.glossary-letter {
+  font-size: 28px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2;
+  color: var(--accent-deep); max-width: none;
+  margin: 36px 0 4px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+  scroll-margin-top: calc(var(--head-h, 85px) + 64px);
+}
+.glossary-term { padding: 20px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: calc(var(--head-h, 85px) + 64px); }
+.glossary-term[hidden], .glossary-letter[hidden] { display: none; }
+.term-name {
+  display: flex; align-items: baseline; gap: 8px;
+  font-size: 20px; font-weight: 600; line-height: 1.35; color: var(--ink);
+  margin: 0 0 8px; text-wrap: pretty;
+}
+.term-anchor {
+  opacity: 0; font-size: 16px; font-weight: 400;
+  color: var(--accent-deep); text-decoration: none; transition: opacity 120ms ease;
+}
+.glossary-term:hover .term-anchor, .term-anchor:focus-visible { opacity: 1; }
+.term-cat {
+  display: inline-block; margin: 0 0 10px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted);
+}
+.term-def { font-size: 16.5px; line-height: 1.7; color: var(--body); max-width: 72ch; }
+.term-def p { margin: 0 0 10px; text-wrap: pretty; }
+.term-def p:last-child { margin-bottom: 0; }
+.term-def a, .term-see a { text-decoration: underline; text-underline-offset: 2px; }
+.term-def code { background: rgba(34, 55, 84, 0.07); padding: 1px 5px; border-radius: 3px; font-size: 0.92em; }
+.term-see { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 12px 0 0; max-width: 72ch; }
+.term-see .see-label { font-weight: 600; }
+.glossary-noresults { font-size: 15px; color: var(--muted); padding: 24px 0; margin: 0; }
+
+/* ─── Responsive ─── */
+/* Below 1000px the header wraps to two or more rows, so the jump bar stops
+   sticking (header and bar together would cover a third of a phone screen)
+   and a jump only has to clear the header. */
+@media (max-width: 1000px) {
+  .glossary-az { position: static; }
+  .glossary-list h2.glossary-letter, .glossary-term { scroll-margin-top: calc(var(--head-h, 180px) + 12px); }
+}

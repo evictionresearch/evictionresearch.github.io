@@ -1,0 +1,130 @@
+$-- Understanding Eviction (understanding-eviction.qmd). Chrome only: the
+$-- header, hero, section rail, and footer come from the front matter; the
+$-- primer's sections, figures, sources, and chart script are the .qmd body,
+$-- passed through as raw HTML. Comments in this file use pandoc's $-- form
+$-- so none of them reaches the served page.
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>$title$</title>
+  <meta name="description" content="$meta.description$">
+  <meta name="keywords" content="$meta.keywords$">
+  <meta name="author" content="$meta.author$">
+
+  <link rel="canonical" href="$meta.canonical$">
+
+  <meta property="og:title" content="$meta.og_title$">
+  <meta property="og:description" content="$meta.og_description$">
+  <meta property="og:url" content="$meta.canonical$">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="$meta.og_image$">
+  <meta property="og:site_name" content="Eviction Research Network">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$meta.og_title$">
+  <meta name="twitter:description" content="$meta.twitter_description$">
+  <meta name="twitter:image" content="$meta.og_image$">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "$meta.og_title$",
+    "description": "$meta.ld_description$",
+    "author": { "@type": "Organization", "name": "Eviction Research Network" },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Eviction Research Network",
+      "logo": { "@type": "ImageObject", "url": "$meta.og_image$" }
+    },
+    "isPartOf": {
+      "@type": "EducationalOrganization",
+      "name": "University of California, Berkeley · Department of Sociology"
+    }
+  }
+  </script>
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+$-- Inter is the canonical ERN brand font (decided 2026-04-29, see BRAND.md).
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="assets/css/ern-2026.css" rel="stylesheet">
+  <link href="assets/css/understanding-eviction-2026.css" rel="stylesheet">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="head">
+    <div class="wrap head-in">
+      <a href="index.html" aria-label="Eviction Research Network — home">
+        <img src="$logos.logo$" alt="Eviction Research Network">
+      </a>
+      <nav class="nav" aria-label="Primary">
+$for(nav)$        <a$if(nav.button)$ class="btn sm"$endif$ href="$nav.href$"$if(nav.current)$ aria-current="page"$endif$$if(nav.newtab)$ target="_blank" rel="noopener noreferrer"$endif$>$nav.label$</a>
+$endfor$      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="wrap sec-hero primer-top">
+      <div class="hero-in primer-hero">
+        <p class="eyebrow">$hero.eyebrow$</p>
+        <h1>$hero.h1_lead$ <em>$hero.h1_em$</em></h1>
+        <p class="lede">$hero.lede$</p>
+        <p class="meta byline">$for(hero.byline)$<span>$it$</span>$sep$ $endfor$</p>
+      </div>
+    </section>
+
+$-- On wide screens the rail is a sticky left column beside the sections; on
+$-- narrow screens it is an ordinary list under the hero. The script at the
+$-- end of the body marks the section in view (aria-current).
+    <div class="wrap primer">
+      <nav class="toc-rail" aria-label="$rail.label$">
+        <ol>
+$for(rail.items)$          <li><a href="$it.href$">$it.label$</a></li>
+$endfor$        </ol>
+      </nav>
+      <div class="primer-body">
+$body$
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="foot" role="contentinfo">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img src="$logos.logo_stacked_reversed$" alt="Eviction Research Network">
+$-- UC Berkeley Sociology departmental lockup, approved for this site by
+$-- Brand Protection (Project #1008, 2026-09-02); white on a transparent
+$-- ground for the dark footer. Never recolor or crop it.
+        <a class="foot-berkeley" href="https://sociology.berkeley.edu" target="_blank" rel="noopener noreferrer"><img src="$logos.berkeley_lockup_reversed$" alt="UC Berkeley Sociology"></a>
+$-- Affiliation wording is canonical, from library/ORG.md. Do not paraphrase
+$-- and never write "housed in", which reads as a campus unit. IGS, UDP and
+$-- CDSS are historical, not current, affiliations.
+        <p>$site_footer.affiliation$</p>
+      </div>
+$for(site_footer.columns)$      <div class="foot-col">
+        <span>$it.heading$</span>
+$for(it.links)$        <a href="$it.href$"$if(it.newtab)$ target="_blank" rel="noopener noreferrer"$endif$>$it.label$</a>
+$endfor$      </div>
+$endfor$    </div>
+    <div class="foot-bar">
+      <div class="wrap">
+        <span>$site_footer.copyright$</span>
+        <span><a href="$site_footer.accessibility.href$" target="_blank" rel="noopener noreferrer">$site_footer.accessibility.label$</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

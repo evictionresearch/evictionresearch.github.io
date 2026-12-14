@@ -1,0 +1,86 @@
+/*!
+ * news-2026.css: the news and press page.
+ *
+ * Loads on top of ern-2026.css and adds only what that sheet has no
+ * component for: the breadcrumb, the filter tabs, and the image frame and
+ * byline on each card. The grid, card, kicker, and "more" link come from the
+ * design system's Research block. The filter-tab rules repeat the .pill
+ * rules in research-2026.css; if a third page needs them, they belong in
+ * ern-2026.css.
+ */
+
+/* Screen-reader-only text: the page keeps a hidden h2 so the card headings
+   (h3) sit in order under the h1. */
+.visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important;
+}
+
+/* ─── Hero ─── */
+.news-hero { padding-top: 56px; padding-bottom: 20px; }
+.news-hero h1 { margin-bottom: 0; }
+
+.crumbs ol {
+  list-style: none; margin: 0 0 22px; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 10px;
+  font-size: 13px; color: var(--muted);
+}
+.crumbs li + li::before { content: "·"; margin-right: 10px; color: var(--muted); }
+.crumbs a { color: var(--body); text-decoration: none; }
+.crumbs a:hover { color: var(--accent-deep); text-decoration: underline; }
+
+/* ─── Filter tabs ─── */
+.news-sec { padding-top: 24px; padding-bottom: 80px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+.pill {
+  font-family: inherit; font-size: 12.5px; font-weight: 500;
+  padding: 8px 15px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(25, 34, 44, 0.18);
+  background: var(--paper); color: var(--body);
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+.pill:hover { border-color: var(--accent-deep); color: var(--accent-deep); }
+.pill[aria-pressed="true"] {
+  background: var(--accent-deep); border-color: var(--accent-deep); color: #fff;
+}
+
+/* ─── Cards ─── */
+.news-cards { row-gap: 52px; }
+/* The system's .card is display:flex, which would override the hidden
+   attribute the filter sets. */
+.news-card[hidden] { display: none; }
+.news-card { position: relative; }
+
+/* One frame size for every card so a row lines up. Photos and maps fill it;
+   charts and covers (.fit) sit whole inside a white margin. */
+.news-img {
+  aspect-ratio: 3 / 2; overflow: hidden; margin-bottom: 6px;
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 4px;
+}
+.news-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.news-img.fit { padding: var(--img-pad, 18px); }
+.news-img.fit img { object-fit: contain; }
+.news-video { display: flex; align-items: center; background: var(--ink); border-color: var(--ink); position: relative; z-index: 1; }
+.news-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+
+.news-card p.news-by { font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* The card's main link covers the whole card, as the legacy page did. The
+   video frame sits above that cover so the player stays usable. */
+.news-card a.more { text-decoration: none; }
+.news-card a.more:hover { color: var(--accent-press); text-decoration: underline; }
+.news-card a.more.stretch::after { content: ""; position: absolute; inset: 0; }
+.news-card:hover a.more { color: var(--accent-press); }
+.news-extra {
+  position: relative; z-index: 1; font-size: 13px; color: var(--muted);
+  text-decoration: underline; text-underline-offset: 2px;
+}
+.news-extra:hover { color: var(--accent-deep); }
+
+/* ─── Responsive ─── */
+/* The system drops .cards from three columns to one at 900px; two columns in
+   between keep the images from growing past their source size. */
+@media (max-width: 1100px) and (min-width: 901px) {
+  .news-cards { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,518 @@
+---
+# ============================================================================
+# Methodology ("How we build the data behind the research"). Edit here, then
+# rebuild:
+#
+#     quarto render methodology.qmd
+#
+# That overwrites methodology.html in place. Review `git diff methodology.html`
+# before committing.
+#
+# Where things live:
+#   - Every heading, stat, card, question, button, and footer entry: the
+#     fields below, laid out by _extensions/ern/methodology/template.html.
+#   - The technical deep dive (Data Sources through Deduplication, with the
+#     ids other pages link to, such as #demographic): the body of this file, a
+#     raw HTML block passed through untouched. Markdown is not parsed in it.
+#   - Page-only styles: assets/css/methodology-2026.css. Shared styles:
+#     assets/css/ern-2026.css (do not edit for this page).
+#
+# Values in the front matter are parsed as Markdown, and Quarto curls
+# straight apostrophes and quotes in them, so the ones the legacy page had
+# straight are written &#39; and &quot; here. Do not backslash-escape inside a
+# folded block scalar (>-); YAML keeps the backslash and it lands on the page.
+#
+# OPEN ITEMS CARRIED FROM THE LEGACY PAGE (not resolved in the conversion,
+# 2026-11-11; Tim to decide):
+#   - faq.items[2]: "within 1-3 percentage points" has no cited source.
+#   - The legacy footer listed "IGS Berkeley" under Affiliated With. The 2026
+#     footer (same as index.html) has no Affiliated With column, so the line
+#     is not on this page; it is not fixed anywhere else.
+#   - lineage.reading: the link goes to the Nightingale home page.
+#     TODO (from the legacy page): replace it with the exact part-1 and part-3
+#     Nightingale URLs Tim referenced (part-1 on
+#     dvsnightingale.wpenginepowered.com; part-3 on nightingaledvs.com).
+#     Verify slugs before publish. This note lived in a served HTML comment;
+#     it now lives only here.
+#
+# Converted from hand-written legacy HTML (Bootstrap, main.css, v5b.css) to
+# the 2026 design system on 2026-11-11, text carried verbatim.
+# ============================================================================
+
+title: "Methodology — Eviction Research Network"
+
+meta:
+  description: >-
+    How the Eviction Research Network collects, cleans, and analyzes eviction
+    court records. Methodology for natural-language processing of filings,
+    racial/gender disparity analysis, and the Housing Precarity Risk Model.
+  og_title: "Methodology — Eviction Research Network"
+  og_description: >-
+    How ERN collects, cleans, and analyzes eviction court records, with NLP of
+    filings, disparity analysis, and the Housing Precarity Risk Model.
+  keywords: >-
+    eviction methodology, NLP eviction records, court records analysis, HPRM
+    methodology, Bayesian Additive Regression Trees, BART, displacement risk
+    methodology, UC Berkeley
+  author: "Eviction Research Network, UC Berkeley"
+  canonical: "https://evictionresearch.net/methodology.html"
+  og_image: "https://evictionresearch.net/images/ern_logo/1Av2/EvictionStudy_logo_v09_1A_LOGO_BANNER.png"
+
+logos:
+  logo: "images/ern_logo/1Av2/EvictionStudy_logo_v09_1A_LOGO_BANNER.png"
+  logo_stacked_reversed: "images/ern_logo/1A/EvictionStudy_logo_v09_1A_LOGO_STACK_REV.png"
+  # UC Berkeley Sociology lockup for the dark footer (white on a transparent
+  # ground, no blue tile, per the 2026-10-13 decision). Approved by Brand
+  # Protection, Project #1008, 2026-09-02.
+  berkeley_lockup_reversed: "images/logos/berkeley/uc-berkeley-sociology_h_white_transparent.png"
+
+# Same nav as the other 2026 pages (index.html, about, policy). No item is
+# marked current: this page is not in the nav.
+nav:
+  - label: "Maps &amp; Profiles"
+    href: "index.html#atlas"
+  - label: "HPRM"
+    href: "https://evictionresearch.net/hprm/"
+    newtab: true
+  - label: "Research"
+    href: "research.html"
+  - label: "What works"
+    href: "policy.html"
+  - label: "About"
+    href: "about.html"
+  - label: "Contact"
+    href: "mailto:evictions@berkeley.edu?Subject=Contact%20through%20website"
+    button: true
+
+hero:
+  eyebrow: "Methodology"
+  h1_lead: "How we build the data"
+  h1_em: "behind the research"
+  h1_tail: "."
+  lede: >-
+    The Eviction Research Network reads civil court filings, cleans defendant
+    records, estimates race at the neighborhood level, and removes duplicate
+    cases. This page describes each step and the partners who supply the
+    records.
+
+stats:
+  label: "Methodology snapshot"
+  items:
+    - v: "5"
+      l: "Data-source partnerships"
+    - v: "30+"
+      l: "States in the LSC corpus"
+    - v: "NLP"
+      l: "Court-record mining pipeline"
+    - v: "Open"
+      l: "Methods &amp; partnerships documented"
+
+pipeline:
+  eyebrow: "The Pipeline"
+  heading: "Five stages, court filing to research-ready dataset"
+  hidden_heading: "Pipeline stages"
+  sub: >-
+    Every ERN state profile follows the same five-stage pipeline. The steps
+    below link to the technical details further down the page.
+  stages:
+    - name: "Acquisition"
+      body: "Partner with data providers &amp; court systems to obtain raw filings."
+    - name: "Geocoding"
+      body: "From address to coordinates to census geography."
+    - name: "Name Cleaning"
+      body: "Extract first/last names; filter out businesses &amp; unnamed tenants."
+    - name: "Demographic Estimation"
+      body: "Bayesian imputation of race using surname + neighborhood."
+    - name: "Deduplication"
+      body: "Collapse repeat entries of the same case over time."
+  callout:
+    label: "Baseline reference"
+    paras:
+      - >-
+        The full pipeline, from raw court records through OCR and address
+        geocoding to Bayesian demographic estimation and validation, is
+        documented as a general methodology in Thomas, Ramiller, Ren, and
+        Toomet, <a href="https://evictionresearch.net/assets/papers/thomas_ramiller_ren_toomet_2024_cityscape_26-1.pdf" target="_blank" rel="noopener noreferrer"><strong>&quot;Toward
+        a National Eviction Data Collection Strategy Using Natural Language
+        Processing&quot; (<em>Cityscape</em>, 2024)</strong></a>. It is the
+        baseline reference for applying this approach to any jurisdiction&#39;s
+        court data, in any format.
+      - >-
+        <a href="cityscape-2024.html" class="more">Read the ERN summary of the
+        Cityscape paper</a>
+
+stages:
+  eyebrow: "At a Glance"
+  heading: "What each stage does"
+  cards:
+    - num: "Stage 01"
+      title: "Data acquisition"
+      body: >-
+        No one collects civil court records nationally. We get them from five
+        partners covering more than 30 states, each in a different format and
+        at a different level of completeness.
+      link: "Technical details"
+      href: "#acquisition"
+    - num: "Stage 02"
+      title: "Geocoding &amp; redistribution"
+      body: >-
+        Addresses arrive at different precisions. Some are street addresses,
+        and some give only a ZIP code or a county. We geocode to the highest
+        feasible scale (tract &gt; ZIP &gt; county) and redistribute
+        low-precision cases into the &quot;primary geography&quot; of their
+        county.
+      link: "Technical details"
+      href: "#geocoding"
+    - num: "Stage 03"
+      title: "Defendant name cleaning"
+      body: >-
+        We use regular expressions and string cleaning to extract named
+        tenants and exclude commercial cases, so state profiles reflect
+        household evictions only.
+      link: "Technical details"
+      href: "#pii"
+    - num: "Stage 04"
+      title: "Demographic estimation"
+      body: >-
+        Using Imai &amp; Khanna&#39;s Bayesian ecological inference, we combine
+        surname and neighborhood racial composition to compute probabilistic
+        race estimates for each tenant. We never assign race. We estimate
+        group rates.
+      link: "Technical details"
+      href: "#demographic"
+    - num: "Stage 05"
+      title: "Deduplication"
+      body: >-
+        Court systems often log the same case multiple times across different
+        events. We collapse duplicates at the tract level by matching on name
+        and address, keeping the earliest row.
+      link: "Technical details"
+      href: "#deduplication"
+    - num: "Stage 06"
+      title: "Aggregation &amp; analysis"
+      body: >-
+        Clean records give the eviction rates by tract, county, state, race,
+        and month that every state profile and the Housing Precarity Risk
+        Model use.
+      link: "Explore HPRM"
+      href: "https://evictionresearch.net/hprm/"
+      newtab: true
+
+deepdive:
+  eyebrow: "Technical Deep-Dive"
+  heading: "Full methodology, start to finish"
+  toc:
+    label: "Methodology contents"
+    heading: "On this page"
+    items:
+      - label: "Data sources"
+        href: "#acquisition"
+        children:
+          - label: "Legal Services Corporation"
+            href: "#lsc"
+          - label: "Portland State University"
+            href: "#psu"
+          - label: "Chicago Legal Aid / ACLU"
+            href: "#chicago"
+          - label: "Baltimore City Sheriff"
+            href: "#baltimore"
+          - label: "Washington State"
+            href: "#wa"
+      - label: "Geocoding &amp; redistribution"
+        href: "#geocoding"
+      - label: "Defendant name cleaning"
+        href: "#pii"
+      - label: "Demographic estimation"
+        href: "#demographic"
+      - label: "Deduplication"
+        href: "#deduplication"
+
+partners:
+  eyebrow: "Data Partners"
+  heading: "The organizations that make this research possible"
+  hidden_heading: "Partner organizations"
+  cards:
+    - meta: "30+ States"
+      name: "Legal Services Corporation (LSC)"
+      body: >-
+        Federally-funded nonprofit coordinating civil legal aid across the
+        U.S. LSC provided geocoded eviction records for the states and
+        territories listed under Data Sources.
+    - meta: "Oregon"
+      name: "Portland State University"
+      body: >-
+        Dr&#46; Lisa Bates&#39; EvictedInOregon project shares case-level filings
+        including party names, filing dates, and pandemic moratorium status.
+    - meta: "Illinois"
+      name: "Chicago Legal Aid &amp; ACLU"
+      body: >-
+        FOIA requests, web scraping, and direct data sharing for Cook, DuPage,
+        Kane, McHenry, and Will counties.
+    - meta: "Maryland"
+      name: "Baltimore City Sheriff&#39;s Department"
+      body: >-
+        Sheriff writs of restitution, executed after a filing, shared through
+        a partnership with the Public Justice Center.
+    - meta: "Washington"
+      name: "WA State Administrative Office of the Courts"
+      body: >-
+        Case ID, judgment, and name data provided by AOC. ERN scrapes
+        county-clerk systems for address fields and applies NLP to extract
+        addresses from record images.
+    - meta: "Want to partner?"
+      name: "Bring your state to ERN"
+      body: >-
+        We are seeking partners in under-studied states. If your court system,
+        legal aid organization, or research team wants to stand up a state
+        pipeline, we&#39;d like to talk.
+
+faq:
+  eyebrow: "FAQ"
+  heading: "Questions researchers ask us"
+  items:
+    - q: "Can I replicate your methodology on a new dataset?"
+      a: >-
+        Yes. Each pipeline stage, from acquisition through deduplication, is
+        documented above and implemented with standard tools (U.S. Census
+        geocoder, <code>wru</code> or <code>predictrace</code> R packages for
+        Bayesian demographic imputation). If you&#39;re replicating on a new
+        state, we&#39;d encourage you to reach out. The redistribution logic
+        for mixed-precision addresses takes care to get right.
+    - q: "How do you handle missing or ambiguous race data?"
+      a: >-
+        ERN never assigns race to an individual. Demographic estimation
+        produces probabilistic rates at the tract and county level. When a
+        defendant&#39;s name cannot be parsed (e.g., &quot;UNAUTHORIZED
+        OCCUPANT&quot;) we drop them from the race-estimation step but account
+        for them in total counts via the proportion adjustment described in
+        Stage 04.
+    - q: "What&#39;s the error rate on demographic estimation?"
+      # OPEN (carried, not resolved): "1-3 percentage points" has no source.
+      a: >-
+        Bayesian Improved Surname Geocoding (BISG), the method Imai &amp;
+        Khanna developed and we extend, typically achieves aggregate
+        group-level accuracy within 1&ndash;3 percentage points against
+        ground-truth validation when both surname and neighborhood signal are
+        strong. Accuracy degrades in neighborhoods with low segregation or
+        with less common surnames. We report group-level eviction rates, not
+        individual assignments, to remain within the method&#39;s validated use
+        case.
+    - q: "Why aggregate to census tract instead of ZIP code?"
+      a: >-
+        Census tracts are designed to approximate &#126;4,000 people of similar
+        socioeconomic characteristics, making them the standard unit for
+        neighborhood-level analysis and racial-disparity research. ZIP codes
+        are postal delivery routes, not neighborhoods, and their populations
+        range widely. Where tract-level geocoding is not possible, we fall
+        back to ZIP and document the redistribution logic.
+    - q: "Is your code public?"
+      a: >-
+        Each state&#39;s pipeline code lives in its own repository in the ERN
+        GitHub organization. State profiles typically include their cleaning
+        and analysis scripts as Quarto or R Markdown notebooks. If you need a
+        specific repo or method reference, please <a href="mailto:evictions@berkeley.edu?Subject=Methodology%20code%20request">email us</a>.
+    - q: "How often are state datasets updated?"
+      a: >-
+        The Washington and Minnesota profiles are rebuilt as new court data
+        arrive, most recently in October 2026. The other profiles are reports
+        published between 2020 and 2024 and are dated on the page. The
+        <a href="eviction-data-atlas.html">U.S. Eviction Data Directory</a>
+        lists the current public sources for every state.
+
+cite:
+  eyebrow: "Cite This Methodology"
+  heading: "Use the citation below when referencing ERN methods"
+  # A <pre> block is passed through verbatim, so the BibTeX keeps its line
+  # breaks, spacing, and braces.
+  bibtex: |
+    <pre class="cite-block"><code>@techreport{ERN_methodology_2026,
+      author    = {Thomas, Timothy and {Eviction Research Network}},
+      title     = {Methodology: Data Collection, Cleaning, and
+                   Demographic Estimation for Eviction Court Records},
+      institution = {University of California, Berkeley &mdash;
+                     Department of Sociology},
+      year      = {2026},
+      url       = {https://evictionresearch.net/methodology.html}
+    }</code></pre>
+  buttons:
+    - label: "Cityscape methodology paper"
+      href: "https://evictionresearch.net/assets/papers/thomas_ramiller_ren_toomet_2024_cityscape_26-1.pdf"
+      newtab: true
+    - label: "Ask a methods question"
+      href: "mailto:evictions@berkeley.edu?Subject=Methodology%20question"
+      ghost: true
+
+lineage:
+  eyebrow: "Lineage"
+  h2_lead: "Our figures carry the spirit of"
+  h2_em: "W. E. B. Du Bois&#39;s"
+  h2_tail: "plates for the 1900 Paris Exposition."
+  desc: >-
+    ERN&#39;s state profiles are organized as numbered **figures**, each
+    carrying a claim-sentence title and a one-or-two-sentence interpretive
+    description. The convention borrows from those plates, among the earliest
+    demonstrations that statistical charts could function as a sustained
+    argument rather than a neutral display.
+  body: >-
+    We adopt the *posture*: each figure is an argument, each title is a claim.
+    We do not imitate the *surface*: ERN figures render on white, in a single
+    modern typeface (Inter), with the brand red as the focal accent. The aim
+    is research clarity, not historical pastiche.
+  # TODO (carried): see OPEN ITEMS at the top; the link is a placeholder.
+  reading: >-
+    Further reading on Du Bois&#39;s data work, via *Nightingale* (the journal
+    of the Data Visualization Society):
+    <a href="https://nightingaledvs.com/" target="_blank" rel="noopener noreferrer"><em>W.
+    E. B. Du Bois &amp; the Data Visualization of Race</em></a>
+
+cta:
+  h2_lead: "Want to stand up a"
+  h2_em: "new state pipeline?"
+  body: >-
+    If you&#39;re a court administrator, researcher, or legal aid organization
+    with access to eviction data in a state we haven&#39;t reached yet, we&#39;d
+    like to build with you.
+  button:
+    label: "Start a Conversation"
+    href: "mailto:evictions@berkeley.edu?Subject=State%20pipeline%20partnership"
+
+# Same footer as index.html.
+site_footer:
+  # Canonical wording from library/ORG.md. Do not paraphrase, and never write
+  # "housed in"; it reads as a campus unit.
+  affiliation: >-
+    A research program led by Dr.&nbsp;Tim Thomas, Assistant Researcher in the
+    UC Berkeley Department of Sociology, which serves as its academic home.
+    Affiliated with the Berkeley Institute for Data Science.
+  copyright: "© 2026 Eviction Research Network · University of California, Berkeley"
+  accessibility:
+    label: "Report a web accessibility issue"
+    href: "https://dap.berkeley.edu/get-help/report-web-accessibility-issue"
+  columns:
+    - heading: "Data"
+      links:
+        - label: "Maps &amp; profiles"
+          href: "index.html#atlas"
+        - label: "HPRM risk maps"
+          href: "https://evictionresearch.net/hprm/"
+          newtab: true
+        - label: "U.S. Eviction Data Directory"
+          href: "eviction-data-atlas.html"
+          newtab: true
+        - label: "The State of Eviction Data"
+          href: "state-of-eviction-data/"
+          newtab: true
+    - heading: "Research"
+      links:
+        - label: "Publications"
+          href: "research.html"
+        - label: "What works"
+          href: "policy.html"
+        - label: "Methodology"
+          href: "methodology.html"
+          newtab: true
+        - label: "Understanding eviction"
+          href: "understanding-eviction.html"
+          newtab: true
+        - label: "News &amp; press"
+          href: "news.html"
+          newtab: true
+    - heading: "Contact"
+      links:
+        - label: "evictions@berkeley.edu"
+          href: "mailto:evictions@berkeley.edu?Subject=Contact%20through%20website"
+        - label: "Bluesky"
+          href: "https://bsky.app/profile/evictionresearch.bsky.social"
+          newtab: true
+        - label: "LinkedIn"
+          href: "https://www.linkedin.com/company/evictionresearch/"
+          newtab: true
+        - label: "GitHub"
+          href: "https://github.com/evictionresearch"
+          newtab: true
+
+format: methodology-html
+output-file: methodology.html
+---
+
+```{=html}
+<h2 id="acquisition">Data Sources</h2>
+<p>We work with five data partners. Each supplies records through a different route, among them FOIA requests, state court administrative offices, direct sheriff-department data, and NLP-scraped court record systems. The sections below describe each partner and the states it covers.</p>
+
+<div class="callout">
+  <p class="callout-k">Why this matters</p>
+  <p>Civil court data is fragmented across 50 state court systems and thousands of county jurisdictions. ERN combines these sources so that trends can be compared across regions.</p>
+</div>
+
+<h3 id="lsc">Legal Services Corporation</h3>
+<p><em>States included:</em> Alaska, Arizona, Arkansas, Colorado, Connecticut, Delaware, Florida, Georgia, Hawaii, Indiana, Kansas, Kentucky, Maine, Minnesota, Mississippi, Missouri, New York, North Dakota, Ohio, Oklahoma, Pennsylvania, Puerto Rico, South Carolina, Tennessee, Texas, Utah, Vermont, Virgin Islands, Virginia, Wisconsin.</p>
+
+<h3 id="psu">Portland State University</h3>
+<p>Eviction data for the entire state of Oregon were provided by Lisa Bates, PhD director of EvictedInOregon at Portland State University. The records contained fields for case number, date of filing, each party listed on a case, the side of the listed party, type of eviction, and whether the filing occurred during a moratorium.</p>
+
+<h3 id="chicago">Chicago Legal Aid / ACLU</h3>
+<p>Eviction data for Cook County, DuPage County, Kane County, McHenry County, and Will County was provided through FOIA requests, web scraping, and Chicago Legal Aid. The information available varied with each county and not all records contained sufficient information for reporting. The discrepancies are noted in the Illinois state profile.</p>
+
+<h3 id="baltimore">Baltimore City Sheriff's Department</h3>
+<p>Baltimore eviction data consists of Sheriff service calls and completions, otherwise known as writs of restitution. Writs are executed after the filing if the tenant is still on the premises. These data were provided by the Baltimore City Sheriff's department in collaboration with the Public Justice Center.</p>
+
+<h3 id="wa">Washington State unlawful detainer data</h3>
+<p>Washington Eviction data consists primarily of Unlawful Detainers (eviction filings). First, case number IDs, judgments, names, and county of the filing were requested through the WA State Administrative Office of the Courts. Because these data did not contain addresses, which is necessary to map and estimate demographics, ERN reached out to county clerks where case file images are held to request online access to their record systems and scrape these records using the case number. Next, ERN digitized the court records and used Natural Language Processing to mine the court record addresses of the defendant. Finally, we geocode the addresses so we can map the cases and estimate demographics. Future research will mine the reason for eviction and other characteristics of each case to study the causes and consequences of eviction.</p>
+<p>County level data covers the entire state while tract level data covers King, Pierce, Snohomish, and Whatcom counties.</p>
+
+<h2 id="geocoding">Geocoding and Geographic "Redistribution"</h2>
+<p>Geocoding is the process of creating spatial data by establishing the latitude and longitude of individual addresses. While the Legal Services Corporation geocoded their data before sending it to us, datasets from other sources required that we geocode them ourselves using a combination of US Census Bureau, ArcGIS, and OpenStreetMap geocoding services. We first used the US Census Bureau's service, which can process up to 10,000 addresses per request, and then used either ArcGIS or OpenStreetMap (or both) to geocode leftover addresses.</p>
+<p>While we would like to be able to aggregate all evictions to the census tract level, the quality and specificity of the address field provided in the original data varies. It is not always possible to determine the census tract the eviction occurred in since some addresses list only a zip code or county. In these cases, the latitude and longitude that result from geocoding are the central coordinates of whichever geographic entity is available and do not accurately represent the exact location of the eviction. For example, an eviction with only the zip code listed (instead of a specific street address) would be assigned the latitude and longitude of the zip code's centroid, which may be located outside of the census tract that the eviction actually occurred in. To address this issue, we devised a system to (1) determine the appropriate geographic scale at which to map eviction rates, and (2) geographically "redistribute" evictions into smaller geographies when necessary.</p>
+<p>For each county within a state, we determined the geographic scale (census tract, zip code, or county) at which the <em>plurality</em> of eviction cases were available. We called this the county's <em>"primary geography."</em> When the primary geography was the census tract, we mapped the county's eviction rates at the tract level. If the primary geography was the zip code, we mapped the county's eviction rates by zip code.</p>
+
+<div class="callout">
+  <p class="callout-k">Why this matters</p>
+  <p>Mapping eviction at the wrong scale distorts racial-disparity estimates. A neighborhood trend looks different from a county average, especially in counties with segregated housing patterns.</p>
+</div>
+
+<p>However, when the plurality of evictions in a county are available at a certain geographic scale, this does not mean that all of the evictions in that county are available at that scale. For example, a county whose primary geography is the census tract might have some evictions that are only available at the zip code level, and a county whose primary geography is the zip code might have a number of evictions that are only available at the county level. In order to map all the evictions in a county at the same geographic scale (i.e., the "primary geography"), we "redistributed" these evictions into the appropriate geographic entities.</p>
+<p>In counties where the primary geography was the census tract, evictions that were available at only the zip code level were distributed equally into census tracts within their respective zip codes. For example, if there were 5 tracts in a zip code and 10 eviction cases in the zip code needing "redistribution", each tract would be assigned 2 cases (except for tracts with zero renters according to the census, which would not be assigned any cases). Similarly, in counties where the primary geography was the zip code, evictions that were available only at the county level were distributed equally into zip codes within the county.</p>
+
+<h2 id="pii">Defendant Name Cleaning</h2>
+<p>After geocoding, we used regular expressions and other string manipulation methods to clean and extract the first and last names of individual defendants. The data include information about eviction filings among (1) individual households with first and last names, (2) businesses, and (3) unnamed tenants. For these state profiles, we are only interested in analyzing evictions of individual households, not commercial evictions, so we filtered out cases where the name suggested the defendant was a business rather than a person.</p>
+
+<h2 id="demographic">Demographic Estimation</h2>
+<p class="small canon"><em>The canonical write-up of this stage, including accuracy validation against legal-aid intake data, is Thomas et al., <a href="https://evictionresearch.net/assets/papers/thomas_ramiller_ren_toomet_2024_cityscape_26-1.pdf" target="_blank" rel="noopener noreferrer">"Toward a National Eviction Data Collection Strategy Using Natural Language Processing" (<em>Cityscape</em>, 2024)</a>. See also the <a href="cityscape-2024.html">ERN summary</a>.</em></p>
+<p>Using the surname extracted from the defendant name field, we estimated the race of each defendant with a valid human name using a Bayesian prediction model. This ecological inference method developed by Imai and Khanna uses Bayes' rule to examine the racial likelihood of frequently occurring surnames within Census name data and the racial composition for each neighborhood (tract data) where the evicted defendant lived. Using these two pieces of information, we computed the predicted probability of each racial category (White, Black, Latine, Asian, or other) for any one person. For example, a person with the last name Jackson, a common Black surname, living in a neighborhood where a large share of the population is Black would have a higher likelihood of being estimated as Black compared to a person living in a neighborhood where a smaller share of the population is Black. Neighborhood racial composition is defined by the 2020 Decennial Census tract geography.</p>
+
+<div class="callout">
+  <p class="callout-k">Important caveat</p>
+  <p>ERN never assigns race to any person. Demographic estimation produces <em>probabilistic group-level rates</em>, the share of evictions across a tract or county attributable to each racial group. Individual-level race is never reported.</p>
+</div>
+
+<p>To determine eviction rates by race at the tract and county level:</p>
+<ol>
+  <li>
+    We first summed the predicted probabilities of each race for all the individuals in the tract/county by month to determine the <strong>predicted number of evictions for each racial group</strong>.
+    <ul>
+      <li>For example, if there were three individuals in a tract/county in June 2017, and their predicted probabilities of being Asian were 0.3, 0.8, and 0.2 respectively, we would say that there were (0.3 + 0.8 + 0.2) = 1.3 evictions among Asians in that tract/county in that month.</li>
+    </ul>
+  </li>
+  <li>
+    We then estimated the <strong>proportion of evictions filed against each racial group</strong> by dividing these predicted race-specific evictions by the predicted sum of evictions for all racial groups.
+    <ul>
+      <li>For example, if there were 1.3 evictions among Asians in a tract/county in June 2017, and 16 evictions among all racial groups (Asian + Black + Latine + White + other), we would say that 1.3 / 16 = approximately 8% of evictions in June 2017 were among Asians.</li>
+    </ul>
+  </li>
+  <li>
+    However, because we could not successfully perform demographic estimation for all individuals listed in the data (e.g., when the defendant name was something like "UNAUTHORIZED OCCUPANT"), simply counting the cases for which demographic estimation was successful misrepresents the real eviction counts. To remedy this, we multiplied the estimated proportions (explained in the paragraph above) by the total number of unique eviction cases included in the data (calculated before demographic estimation was conducted) to again estimate the <strong>number of evictions for each racial group</strong>.
+    <ul>
+      <li>For example, if we determined that 8% of evictions in the tract/county in June 2017 were among Asians, and there were 19 total evictions (according to pre-demographic estimation calculations), we would say that there were actually 0.08 * 19 = 1.52 evictions among Asians.</li>
+    </ul>
+  </li>
+  <li>
+    Finally, we calculated <strong>eviction rates by race, or the share of renters in each racial group</strong> (i.e., the universe of people who could potentially face eviction) who were evicted. To do this, we divided the updated estimated eviction counts by the total number of renters in each racial group, according to the 2020 census.
+    <ul>
+      <li>For example, if we calculated 1.52 evictions among Asians in the tract/county in June 2017, and there were 70 Asian renters tract/county according to the 2020 census, we would say that the eviction rate among Asians was 1.52 / 70 = approximately 2.2%.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="deduplication">Deduplication</h2>
+<p>In some of the datasets we received, there were many instances of multiple rows with identical defendant names and street addresses, each row corresponding to a different date and with a different case ID. These cases presumably do not represent multiple separate evictions, but a single case being entered into the court's system at different points in time. While deduplication could generally not be done for county-level data because the datasets did not contain enough information, we did deduplicate tract-level data when valid defendant names and addresses were available, keeping the earliest row for each unique name and address.</p>
+```
